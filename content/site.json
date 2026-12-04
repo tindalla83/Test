@@ -62,11 +62,18 @@
     "communityLede": "Bield is a community as much as a shop — route guides, honest kit tests, meet-ups and good company for men who want to get out there and lead.",
     "communityText": "We give you the know-how first: how to re-wax a jacket, plan a first wild swim, or pack for a night on the fells. Everything is chosen and explained by people who’ve actually used it.",
     "journalEyebrow": "Field Notes",
-    "journalTitle": "Kit tests, trail guides & maker stories"
+    "journalTitle": "Kit tests, trail guides & maker stories",
+    "dropsEyebrow": "How we release",
+    "dropsTitle": "Shop the drops"
   },
   "journalPage": {
     "title": "Field Notes",
     "text": "Trail guides, honest kit tests and the makers behind the shop — the stories that help you choose well."
+  },
+  "dropsPage": {
+    "eyebrow": "How we release",
+    "title": "Drops",
+    "text": "We release in small, considered drops — a handful of things worth owning, then they’re gone. Get on the list and we’ll tell you the moment one lands."
   },
   "product": {
     "giftNoteLead": "A gift?",

@@ -52,9 +52,18 @@ collections:
                   - { label: Off Shift, value: off-shift }
                   - { label: The Crate, value: the-crate }
               - name: category
-                label: Category (department)
+                label: Category
                 widget: select
-                options: [Wear, Step, Carry, Field, Daily, Travel, Groom, Home, Gifts]
+                options: [Clothing, Footwear, Accessories, Bags, Gear, Home, "Food & Drink", Gifts]
+              - name: drop
+                label: Drop (which release this belongs to)
+                widget: select
+                required: false
+                options:
+                  - { label: "Drop 01 · February", value: 1 }
+                  - { label: "Drop 02 · May", value: 2 }
+                  - { label: "Drop 03 · June", value: 3 }
+                  - { label: "Drop 04 · Oct–Dec", value: 4 }
               - { name: price, label: Price (£), widget: number, value_type: float, min: 0 }
               - { name: oldPrice, label: "Was price (£, optional — shows a sale)", widget: number, value_type: float, required: false, min: 0 }
               - name: badges
@@ -154,6 +163,34 @@ collections:
                 options: [jacket, waterproof, fleece, jumper, boot, flask, torch, backpack, holdall, watch, wallet, multitool, gloves, socks, mug, tankard, grooming, whisky, bbq, games, cap, beanie, robe, crate, overshirt, knife]
               - { name: body, label: "Body (use ## for a subheading, > for a quote)", widget: markdown }
 
+  # ───────────────────────────── DROPS ────────────────────────────────
+  - name: drops
+    label: Drops
+    description: Your four releases. Set each drop live when you're ready to sell it.
+    files:
+      - name: list
+        label: Drops
+        file: content/drops.json
+        fields:
+          - name: drops
+            label: Drops
+            label_singular: Drop
+            widget: list
+            summary: "Drop {{fields.no}} · {{fields.window}} — {{fields.status}}"
+            fields:
+              - { name: "no", label: "Number (1–4)", widget: number, value_type: int, min: 1 }
+              - { name: name, label: "Name (e.g. Drop 01)", widget: string }
+              - { name: window, label: "When (e.g. February)", widget: string }
+              - name: status
+                label: Status
+                widget: select
+                default: upcoming
+                options:
+                  - { label: "Upcoming — shows 'Notify me'", value: upcoming }
+                  - { label: "Live — buyable", value: live }
+                  - { label: "Archive — sold out / past", value: archive }
+              - { name: blurb, label: Short description, widget: text }
+
   # ───────────────────────── SITE & PAGE COPY ─────────────────────────
   - name: site
     label: Site & page text
@@ -215,11 +252,21 @@ collections:
               - { name: communityText, label: "Community band — text", widget: text }
               - { name: journalEyebrow, label: "Field Notes band — kicker", widget: string }
               - { name: journalTitle, label: "Field Notes band — heading", widget: string }
+              - { name: dropsEyebrow, label: "Drops band — kicker", widget: string }
+              - { name: dropsTitle, label: "Drops band — heading", widget: string }
 
           - name: journalPage
             label: Field Notes page header
             widget: object
             fields:
+              - { name: title, label: Heading, widget: string }
+              - { name: text, label: Intro text, widget: text }
+
+          - name: dropsPage
+            label: Drops page header
+            widget: object
+            fields:
+              - { name: eyebrow, label: Kicker, widget: string }
               - { name: title, label: Heading, widget: string }
               - { name: text, label: Intro text, widget: text }
 

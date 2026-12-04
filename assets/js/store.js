@@ -135,6 +135,7 @@
      HEADER + FOOTER + DRAWER
      ========================================================================= */
   var NAV = [
+    { label: "Drops", href: "drops.html" },
     { label: "Shop", href: "shop.html" },
     { label: "Collections", href: "index.html#collections" },
     { label: "Gifts", href: "gift-finder.html" },
@@ -193,10 +194,68 @@
       '<div class="sub" style="margin-top:8px"></div>' +
       '<a href="wishlist.html" style="font-size:17px">Wishlist</a><a href="account.html" style="font-size:17px">Account</a>' +
       '</nav></div><div class="drawer__foot"><a class="btn btn--accent btn--block" href="gift-finder.html">' + I.gift + ' Find a gift</a></div></aside>' +
+      // notify-me modal (drop alerts)
+      '<div class="notify-backdrop" data-notify-close hidden></div>' +
+      '<div class="notify-modal" role="dialog" aria-modal="true" aria-label="Get a drop alert" hidden>' +
+      '<button class="icon-btn notify-modal__close" data-notify-close aria-label="Close">' + I.close + '</button>' +
+      '<p class="eyebrow">Drop alert</p><h3 id="notify-title">Get notified</h3>' +
+      '<p id="notify-sub" style="color:var(--ink-soft)">We’ll email you the moment it drops. No spam, unsubscribe anytime.</p>' +
+      '<form class="subscribe" id="notify-form"><input type="email" name="email" required placeholder="Your email address" aria-label="Email address">' +
+      '<input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">' +
+      '<button class="btn btn--accent" type="submit">Notify me</button></form>' +
+      '<p class="form-note" id="notify-note"></p></div>' +
       '</div>'
     );
     document.body.insertBefore(header, document.body.firstChild);
     wireHeader();
+    wireNotify();
+  }
+
+  /* ---- Notify-me (drop alerts) ---- */
+  var notifyInterest = "";
+  function openNotify(p) {
+    var modal = $(".notify-modal"), back = $(".notify-backdrop");
+    if (!modal) return;
+    notifyInterest = p ? p.name : "";
+    var win = p ? dropWindow(p.drop) : "";
+    $("#notify-title").textContent = p ? p.name : "Get notified";
+    $("#notify-sub").textContent = p
+      ? "We’ll email you the moment " + (win ? "it drops in " + win : "it drops") + ". No spam."
+      : "We’ll email you when the next drop lands.";
+    var note = $("#notify-note"); if (note) { note.textContent = ""; note.className = "form-note"; }
+    var form = $("#notify-form"); if (form) form.reset();
+    back.hidden = false; modal.hidden = false;
+    document.body.style.overflow = "hidden";
+    var inp = $("#notify-form input[type=email]"); if (inp) inp.focus();
+  }
+  function closeNotify() {
+    var modal = $(".notify-modal"), back = $(".notify-backdrop");
+    if (modal) modal.hidden = true;
+    if (back) back.hidden = true;
+    document.body.style.overflow = "";
+  }
+  function wireNotify() {
+    $$("[data-notify-close]").forEach(function (b) { b.addEventListener("click", closeNotify); });
+    var form = $("#notify-form");
+    if (!form) return;
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (form._gotcha && form._gotcha.value) return;
+      var note = $("#notify-note");
+      var email = (form.querySelector("input[type=email]") || {}).value || "";
+      if (!email) return;
+      var n = SITE.newsletter || {};
+      function setNote(m, k) { if (note) { note.textContent = m; note.className = "form-note" + (k ? " form-note--" + k : ""); } }
+      if (!n.action) { setNote("Thanks — we’ll be in touch when it drops.", "ok"); setTimeout(closeNotify, 1400); return; }
+      var data = new FormData(form);
+      data.append("metadata__interest", notifyInterest || "Drop alert");
+      var ok = function () { setNote("You’re on the list — we’ll let you know.", "ok"); form.reset(); setTimeout(closeNotify, 1400); };
+      var fail = function () { setNote(n.errorMessage || "Sorry — please try again.", "error"); };
+      setNote("One moment…");
+      fetch(n.action, { method: "POST", headers: { "Accept": "application/json" }, body: data })
+        .then(function (r) { if (r.ok) ok(); else fail(); })
+        .catch(function () { fetch(n.action, { method: "POST", mode: "no-cors", body: data }).then(ok).catch(fail); });
+    });
   }
 
   function wireHeader() {
@@ -280,8 +339,29 @@
   /* =========================================================================
      REUSABLE RENDER BITS
      ========================================================================= */
+  /* ---- Drops ---- */
+  function dropOf(p) { return p && p.drop != null ? M.drop(p.drop) : null; }
+  function dropStatusOf(p) { return p ? M.dropStatus(p.drop) : "live"; }
+  function dropName(no) { var d = M.drop(no); if (d && d.name) return d.name; return no != null ? "Drop " + ("0" + no).slice(-2) : ""; }
+  function dropWindow(no) { var d = M.drop(no); return d && d.window ? d.window : ""; }
+  // Buy area for a card, by the product's drop status.
+  function cardAction(p) {
+    var st = dropStatusOf(p);
+    if (st === "upcoming") return '<div class="card__quick"><button class="btn btn--accent btn--sm btn--block" data-notify="' + p.id + '">Notify me</button></div>';
+    if (st === "archive") return '<div class="card__quick"><button class="btn btn--light btn--sm btn--block" disabled>Sold out</button></div>';
+    return '<div class="card__quick"><button class="btn btn--light btn--sm btn--block" data-add="' + p.id + '">Add to basket</button></div>';
+  }
+  function cardStatusNote(p) {
+    var st = dropStatusOf(p);
+    if (st === "upcoming") return '<span class="card__dropnote">Drops ' + esc(dropWindow(p.drop) || "soon") + '</span>';
+    if (st === "archive") return '<span class="card__dropnote card__dropnote--out">Missed it</span>';
+    return "";
+  }
+
   function badgeHtml(p) {
     var out = [];
+    var d = dropOf(p);
+    if (d) out.push('<span class="badge badge--drop">' + esc(d.name || dropName(p.drop)) + '</span>');
     if (p.badges.indexOf("sale") > -1) out.push('<span class="badge badge--sale">Save ' + money(p.oldPrice - p.price) + '</span>');
     if (p.badges.indexOf("new") > -1) out.push('<span class="badge badge--new">Just in</span>');
     if (p.badges.indexOf("most-gifted") > -1) out.push('<span class="badge badge--gift">Most gifted</span>');
@@ -300,11 +380,11 @@
       '<div class="card__media">' + badgeHtml(p) +
       '<button class="card__wish' + on + '" data-wish="' + p.id + '" aria-label="Save to wishlist">' + (Wish.has(p.id) ? I.heartFill : I.heart) + '</button>' +
       '<a href="product.html?id=' + p.id + '" aria-label="' + esc(p.name) + '">' + M.art.media(p, 0) + '</a>' +
-      '<div class="card__quick"><button class="btn btn--light btn--sm btn--block" data-add="' + p.id + '">Add to basket</button></div>' +
+      cardAction(p) +
       '</div>' +
       (p.maker ? '<span class="card__maker">' + esc(p.maker) + '</span>' : '') +
       '<h3 class="card__name"><a href="product.html?id=' + p.id + '">' + esc(p.name) + '</a></h3>' +
-      '<div class="card__meta">' + priceHtml + '</div>' +
+      '<div class="card__meta">' + priceHtml + cardStatusNote(p) + '</div>' +
       (swatches ? '<div class="card__swatches">' + swatches + '</div>' : "") +
       '</article>';
   }
@@ -315,10 +395,16 @@
 
   // delegate add-to-basket + wishlist clicks globally
   document.addEventListener("click", function (e) {
+    var notify = e.target.closest("[data-notify]");
+    if (notify) {
+      openNotify(M.get(notify.getAttribute("data-notify")));
+      return;
+    }
     var add = e.target.closest("[data-add]");
     if (add) {
       var p = M.get(add.getAttribute("data-add"));
       if (p) {
+        if (dropStatusOf(p) !== "live") { openNotify(p); return; }   // not on sale yet
         Cart.add(p.id, p.sizes && p.sizes[0], p.colors[0] && p.colors[0].name, 1);
         toast(p.name + " added to your basket", "View basket", "cart.html");
       }
@@ -382,6 +468,20 @@
 
       // ASSURANCE
       '<section class="assurance"><div class="container"><div class="assurance__grid">' + assurances + '</div></div></section>' +
+
+      // DROPS
+      '<section class="section section--tight" style="background:var(--bothy-cream-2)"><div class="container">' +
+      '<div class="section-head"><div><p class="eyebrow">' + esc(s.dropsEyebrow || "How we release") + '</p><h2>' + esc(s.dropsTitle || "Shop the drops") + '</h2></div>' +
+      '<a class="link-more" href="drops.html">All drops ' + I.arrow + '</a></div>' +
+      '<div class="drop-cards">' + (M.drops || []).slice().sort(function (a, b) { return a.no - b.no; }).map(function (d) {
+        var cnt = M.products.filter(function (p) { return p.drop === d.no; }).length;
+        var sm = { live: "On sale now", upcoming: "Coming soon", archive: "Sold out" };
+        return '<a class="drop-card drop-card--' + (d.status || "upcoming") + '" href="drops.html#drop-' + d.no + '">' +
+          '<span class="drop-card__no">' + esc(d.name || ("Drop 0" + d.no)) + '</span>' +
+          '<span class="drop-card__win">' + esc(d.window || "") + '</span>' +
+          '<span class="drop-card__status">' + (sm[d.status || "upcoming"]) + '</span>' +
+          '<span class="drop-card__count">' + cnt + ' pieces</span></a>';
+      }).join("") + '</div></div></section>' +
 
       // COLLECTIONS
       '<section class="section" id="collections"><div class="container">' +
@@ -448,10 +548,11 @@
   function renderShop() {
     var main = $("#main");
     var state = {
-      collections: [], categories: [], price: null, gift: param("gift") === "1",
+      collections: [], categories: [], drops: [], price: null, gift: param("gift") === "1",
       sort: param("sort") || "featured", q: (param("q") || "").toLowerCase(), search: (param("q") || "")
     };
     var preC = param("c"); if (preC) state.collections.push(preC);
+    var preD = param("drop"); if (preD) state.drops.push(preD);
 
     var allCats = uniq(M.products.map(function (p) { return p.category; }));
     var priceBands = [{ k: "0-30", label: "Under £30", t: function (p) { return p.price < 30; } },
@@ -467,6 +568,7 @@
       '<section class="section"><div class="container"><div class="shop-layout">' +
       '<aside class="filters" id="filters"><div class="drawer__head" style="display:none"></div>' +
       filterGroup("Collection", M.collections.map(function (c) { return { k: c.slug, label: c.name, group: "collections", checked: state.collections.indexOf(c.slug) > -1 }; })) +
+      ((M.drops || []).length ? filterGroup("Drop", M.drops.slice().sort(function (a, b) { return a.no - b.no; }).map(function (d) { return { k: String(d.no), label: (d.name || ("Drop 0" + d.no)) + (d.window ? " · " + d.window : ""), group: "drops", checked: state.drops.indexOf(String(d.no)) > -1 }; })) : "") +
       filterGroup("Category", allCats.map(function (c) { return { k: c, label: c, group: "categories" }; })) +
       filterGroupRadio("Price", priceBands.map(function (b) { return { k: b.k, label: b.label }; })) +
       '<label class="filter-opt" style="margin-top:14px"><input type="checkbox" data-gift ' + (state.gift ? "checked" : "") + '> Gift ready only</label>' +
@@ -489,6 +591,7 @@
       var list = M.products.slice();
       if (state.q) list = list.filter(function (p) { return (p.name + " " + p.maker + " " + p.category + " " + p.collection).toLowerCase().indexOf(state.q) > -1; });
       if (state.collections.length) list = list.filter(function (p) { return state.collections.indexOf(p.collection) > -1; });
+      if (state.drops.length) list = list.filter(function (p) { return state.drops.indexOf(String(p.drop)) > -1; });
       if (state.categories.length) list = list.filter(function (p) { return state.categories.indexOf(p.category) > -1; });
       if (state.gift) list = list.filter(function (p) { return p.badges.indexOf("gift") > -1 || p.badges.indexOf("most-gifted") > -1 || p.collection === "the-crate"; });
       if (state.price) { var band = priceBands.filter(function (b) { return b.k === state.price; })[0]; if (band) list = list.filter(band.t); }
@@ -506,17 +609,19 @@
       var chips = [];
       state.collections.forEach(function (s) { var c = M.collection(s); chips.push(chip(c ? c.name : s, function () { state.collections = state.collections.filter(function (x) { return x !== s; }); syncInputs(); apply(); })); });
       state.categories.forEach(function (s) { chips.push(chip(s, function () { state.categories = state.categories.filter(function (x) { return x !== s; }); syncInputs(); apply(); })); });
+      state.drops.forEach(function (no) { var d = M.drop(+no); chips.push(chip(d ? (d.name || ("Drop 0" + no)) : ("Drop " + no), function () { state.drops = state.drops.filter(function (x) { return x !== no; }); syncInputs(); apply(); })); });
       if (state.price) chips.push(chip(priceBands.filter(function (b) { return b.k === state.price; })[0].label, function () { state.price = null; syncInputs(); apply(); }));
       if (state.gift) chips.push(chip("Gift ready", function () { state.gift = false; syncInputs(); apply(); }));
       if (state.q) chips.push(chip("“" + state.search + "”", function () { state.q = ""; state.search = ""; apply(); }));
       var host = $(".active-filters");
       host.innerHTML = "";
       chips.forEach(function (c) { host.appendChild(c); });
-      if (chips.length > 1) { var clr = h('<button class="chip" style="background:transparent;text-decoration:underline">Clear all</button>'); clr.addEventListener("click", function () { state.collections = []; state.categories = []; state.price = null; state.gift = false; state.q = ""; state.search = ""; syncInputs(); apply(); }); host.appendChild(clr); }
+      if (chips.length > 1) { var clr = h('<button class="chip" style="background:transparent;text-decoration:underline">Clear all</button>'); clr.addEventListener("click", function () { state.collections = []; state.categories = []; state.drops = []; state.price = null; state.gift = false; state.q = ""; state.search = ""; syncInputs(); apply(); }); host.appendChild(clr); }
     }
     function chip(label, onRemove) { var c = h('<span class="chip">' + esc(label) + ' <button aria-label="Remove">×</button></span>'); c.querySelector("button").addEventListener("click", onRemove); return c; }
     function syncInputs() {
       $$("input[data-group='collections']").forEach(function (i) { i.checked = state.collections.indexOf(i.value) > -1; });
+      $$("input[data-group='drops']").forEach(function (i) { i.checked = state.drops.indexOf(i.value) > -1; });
       $$("input[data-group='categories']").forEach(function (i) { i.checked = state.categories.indexOf(i.value) > -1; });
       $$("input[name='price']").forEach(function (i) { i.checked = i.value === state.price; });
       $("[data-gift]").checked = state.gift;
@@ -537,7 +642,7 @@
 
     function filterGroup(title, opts) {
       return '<div class="filter-group"><h3>' + title + '</h3>' + opts.map(function (o) {
-        var count = M.products.filter(function (p) { return o.group === "collections" ? p.collection === o.k : p.category === o.k; }).length;
+        var count = M.products.filter(function (p) { return o.group === "collections" ? p.collection === o.k : o.group === "drops" ? p.drop === +o.k : p.category === o.k; }).length;
         return '<label class="filter-opt"><input type="checkbox" data-group="' + o.group + '" value="' + o.k + '"' + (o.checked ? " checked" : "") + '> ' + esc(o.label) + '<span class="count">' + count + '</span></label>';
       }).join("") + '</div>';
     }
@@ -576,6 +681,38 @@
   }
 
   /* =========================================================================
+     PAGE: DROPS
+     ========================================================================= */
+  function dropStatusPill(status) {
+    var m = { live: "On sale now", upcoming: "Coming soon", archive: "Sold out" };
+    return '<span class="drop-pill drop-pill--' + status + '">' + (m[status] || status) + '</span>';
+  }
+  function renderDrops() {
+    var main = $("#main");
+    var dp = SITE.dropsPage || {};
+    var sections = (M.drops || []).slice().sort(function (a, b) { return a.no - b.no; }).map(function (d) {
+      var list = M.products.filter(function (p) { return p.drop === d.no; });
+      var eyebrow = (d.name || dropName(d.no)) + (d.window ? " · " + d.window : "");
+      return '<section class="section drop-section" id="drop-' + d.no + '"><div class="container">' +
+        '<div class="section-head"><div><p class="eyebrow">' + esc(eyebrow) + '</p>' +
+        '<h2>' + esc(d.blurb || d.name || dropName(d.no)) + '</h2></div>' + dropStatusPill(d.status || "upcoming") + '</div>' +
+        (list.length ? grid(list) : '<p style="color:var(--ink-soft)">The line-up for this drop is revealed closer to the day.</p>') +
+        '</div></section>';
+    }).join("");
+    main.innerHTML =
+      '<section class="page-hero"><div class="page-hero__media">' + M.art.scene({ id: "drops", sky: "#3E4548", mid: "#4A3B2E", fore: "#2C3B33", accent: "#9A5B2E" }) + '</div>' +
+      '<div class="container page-hero__inner"><div class="breadcrumb"><a href="index.html">Home</a> / <span>Drops</span></div>' +
+      '<p class="eyebrow eyebrow--light">' + esc(dp.eyebrow || "How we release") + '</p><h1>' + esc(dp.title || "Drops") + '</h1>' +
+      '<p>' + esc(dp.text || "We release in small, considered drops — a handful of things worth owning, then they’re gone. Get on the list and we’ll tell you the moment one lands.") + '</p></div></section>' +
+      sections + newsletterSection();
+    mountNewsletter();
+    if (location.hash && /^#drop-\d+$/.test(location.hash)) {
+      var el = document.getElementById(location.hash.slice(1));
+      if (el) setTimeout(function () { el.scrollIntoView({ behavior: "smooth" }); }, 60);
+    }
+  }
+
+  /* =========================================================================
      PAGE: PRODUCT
      ========================================================================= */
   function renderProduct() {
@@ -591,6 +728,20 @@
       return acc(t.title || "", renderMarkdown(t.body));
     }).join("");
 
+    var pst = dropStatusOf(p);
+    var dName = dropName(p.drop), dWin = dropWindow(p.drop);
+    var dropLine = p.drop != null
+      ? '<p class="pdp__drop pdp__drop--' + pst + '">' + esc(dName) + (dWin ? ' · ' + esc(dWin) : '') +
+        (pst === "live" ? ' · <b>On sale now</b>' : pst === "archive" ? ' · Sold out' : ' · <b>Coming soon</b>') + '</p>'
+      : '';
+    var buyRow = pst === "upcoming"
+      ? '<div class="pdp__dropcta"><button class="btn btn--accent btn--block" data-notify="' + p.id + '">Notify me when it drops</button>' +
+        '<p class="pdp__dropcta-note">We’ll email you the moment ' + esc(dName) + (dWin ? ' lands in ' + esc(dWin) : ' lands') + '.</p></div>'
+      : pst === "archive"
+      ? '<div class="pdp__dropcta"><button class="btn btn--light btn--block" disabled>Sold out — you missed this drop</button></div>'
+      : '<div class="buy-row"><div class="qty"><button data-q="-1" aria-label="Decrease">−</button><input type="number" id="qty" value="1" min="1" aria-label="Quantity"><button data-q="1" aria-label="Increase">+</button></div>' +
+        '<button class="btn btn--accent" style="flex:1" id="add-btn">Add to basket — ' + money(p.price) + '</button></div>';
+
     main.innerHTML =
       '<section class="section"><div class="container">' +
       '<div class="breadcrumb breadcrumb--dark"><a href="index.html">Home</a> / <a href="collection.html?c=' + p.collection + '">' + esc(M.collection(p.collection).name) + '</a> / <span>' + esc(p.name) + '</span></div>' +
@@ -604,7 +755,7 @@
       '<h1>' + esc(p.name) + '</h1>' +
       '<div class="pdp__price">' + (p.oldPrice ? '<span class="price">' + money(p.price) + '</span><span class="price price--old">' + money(p.oldPrice) + '</span>' : '<span class="price">' + money(p.price) + '</span>') +
       '<span class="rating"><span class="stars">' + stars + '</span> ' + p.rating.toFixed(1) + ' (' + p.reviews + ')</span></div>' +
-      '<p class="pdp__pitch">' + esc(p.why) + '</p>' +
+      '<p class="pdp__pitch">' + esc(p.why) + '</p>' + dropLine +
       // colour options
       (p.colors.length > 1 ? '<div class="opt-row"><div class="opt-row__label"><span>Colour: <b id="sel-color">' + esc(sel.color) + '</b></span></div>' +
         '<div class="opts" id="color-opts">' + p.colors.map(function (c, i) { return '<button class="opt opt--color' + (i === 0 ? " is-active" : "") + '" title="' + esc(c.name) + '" data-color="' + esc(c.name) + '" style="background:' + c.hex + '"></button>'; }).join("") + '</div></div>' : "") +
@@ -615,9 +766,8 @@
         '<input type="hidden" id="one-size" value="One size">') +
       // sizing help
       (p.sizing ? '<p style="font-size:14px;color:var(--slate)"><b>Fit:</b> ' + esc(p.sizing) + '</p>' : '') +
-      // buy row
-      '<div class="buy-row"><div class="qty"><button data-q="-1" aria-label="Decrease">−</button><input type="number" id="qty" value="1" min="1" aria-label="Quantity"><button data-q="1" aria-label="Increase">+</button></div>' +
-      '<button class="btn btn--accent" style="flex:1" id="add-btn">Add to basket — ' + money(p.price) + '</button></div>' +
+      // buy row (or notify / sold-out, by drop status)
+      buyRow +
       '<button class="btn btn--ghost btn--block" id="wish-btn">' + (Wish.has(p.id) ? I.heartFill + " Saved" : I.heart + " Save to wishlist") + '</button>' +
       // gift note
       '<div class="gift-note">' + I.gift + '<span><b>' + esc(pr.giftNoteLead || "") + '</b> ' + esc(pr.giftNote || "") + '</span></div>' +
@@ -665,8 +815,9 @@
     });
     // qty
     $$("[data-q]").forEach(function (b) { b.addEventListener("click", function () { var inp = $("#qty"); inp.value = Math.max(1, (+inp.value) + (+b.getAttribute("data-q"))); }); });
-    // add
-    $("#add-btn").addEventListener("click", function () {
+    // add (only present when the drop is live)
+    var addBtn = $("#add-btn");
+    if (addBtn) addBtn.addEventListener("click", function () {
       var needSize = $("#size-opts");
       if (needSize && !sel.size) { toast("Please choose a size first"); $("#size-opts").scrollIntoView({ behavior: "smooth", block: "center" }); return; }
       var size = sel.size || ($("#one-size") ? "One size" : null);
@@ -1032,6 +1183,7 @@
      ========================================================================= */
   var ROUTES = {
     home: renderHome, shop: renderShop, collection: renderCollection, product: renderProduct,
+    drops: renderDrops,
     "gift-finder": renderGiftFinder, journal: renderJournal, article: renderArticle,
     about: renderAbout, cart: renderCart, wishlist: renderWishlist, account: renderAccount
   };

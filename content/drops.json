@@ -1,0 +1,8 @@
+{
+  "drops": [
+    { "no": 1, "name": "Drop 01", "window": "February", "status": "upcoming", "blurb": "The first drop — oak-bark leather, British wool and a bag made in Carlisle." },
+    { "no": 2, "name": "Drop 02", "window": "May", "status": "upcoming", "blurb": "Our own chore jacket, Scottish Ventile and the fell-day essentials." },
+    { "no": 3, "name": "Drop 03", "window": "June", "status": "upcoming", "blurb": "Father's Day — welted boots, made-to-measure leather and a Sheffield knife." },
+    { "no": 4, "name": "Drop 04", "window": "October–December", "status": "upcoming", "blurb": "The big one: the waxed field jacket, winter knitwear and the gift boxes." }
+  ]
+}

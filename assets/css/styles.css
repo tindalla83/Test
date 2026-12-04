@@ -599,3 +599,49 @@ p { margin: 0 0 1em; }
 @media (prefers-reduced-motion: reduce) {
   * { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
+
+/* ========================================================================
+   Drops — badges, drop cards, drops page, product page, notify modal
+   ======================================================================== */
+.badge--drop { background: var(--bracken); color: var(--limestone); }
+
+/* status note under a card's price */
+.card__dropnote { display: block; font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--bracken); margin-top: 4px; }
+.card__dropnote--out { color: var(--bark); }
+
+/* homepage drop strip */
+.drop-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.drop-card { display: flex; flex-direction: column; gap: 4px; padding: 20px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); border-top: 3px solid var(--line-strong); transition: border-color .2s var(--ease), transform .05s var(--ease); }
+.drop-card:hover { border-top-color: var(--bracken); }
+.drop-card:active { transform: translateY(1px); }
+.drop-card--live { border-top-color: var(--bracken); }
+.drop-card__no { font-family: var(--serif); font-size: 22px; }
+.drop-card__win { font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--ink-soft); }
+.drop-card__status { font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--bracken); margin-top: 8px; }
+.drop-card--archive .drop-card__status { color: var(--bark); }
+.drop-card__count { font-size: 13px; color: var(--ink-soft); }
+
+/* drops page: status pill in the section head */
+.drop-pill { font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; padding: 6px 12px; border-radius: var(--radius-pill); border: 1px solid var(--line-strong); color: var(--ink-soft); white-space: nowrap; align-self: center; }
+.drop-pill--live { background: var(--bracken); color: var(--limestone); border-color: var(--bracken); }
+.drop-pill--upcoming { background: var(--surface); color: var(--bracken); border-color: var(--bracken); }
+.drop-pill--archive { background: transparent; color: var(--bark); }
+.drop-section + .drop-section { border-top: 1px solid var(--line); }
+
+/* product page drop line + notify / sold-out block */
+.pdp__drop { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); margin: -6px 0 14px; }
+.pdp__drop b { color: var(--bracken); }
+.pdp__drop--archive b, .pdp__drop--archive { color: var(--bark); }
+.pdp__dropcta { margin-top: 8px; }
+.pdp__dropcta-note { font-size: 13px; color: var(--ink-soft); margin: 10px 0 0; }
+
+/* notify-me modal */
+.notify-backdrop { position: fixed; inset: 0; background: rgba(35,34,32,.5); z-index: 95; }
+.notify-modal { position: fixed; z-index: 96; top: 50%; left: 50%; transform: translate(-50%, -50%); width: min(440px, calc(100vw - 32px)); background: var(--oatmeal); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; box-shadow: var(--shadow-md); }
+.notify-modal__close { position: absolute; top: 10px; right: 10px; }
+.notify-modal h3 { font-size: 24px; margin-bottom: 6px; }
+.notify-modal .subscribe { margin-top: 16px; }
+
+@media (max-width: 760px) {
+  .drop-cards { grid-template-columns: repeat(2, 1fr); }
+}

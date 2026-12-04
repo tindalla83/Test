@@ -82,6 +82,7 @@
     crate: '<rect x="24" y="36" width="52" height="40" rx="3"/><path d="M24 50h52M50 36v40M32 28l8 8M68 28l-8 8"/><path d="M40 60h20"/>',
     overshirt: '<path d="M34 24l-12 7v13l8-2v42h40V42l8 2V31l-12-7-8 6-8-6z"/><path d="M42 24l8 6 8-6M50 30v54M40 44h4M40 56h4M40 68h4"/>',
     knife: '<path d="M28 62l30-30a14 14 0 0112 12L40 74z"/><path d="M28 62l-4 8 8-4M52 38l6 6"/>',
+    belt: '<path d="M16 44h46v12H16z"/><rect x="60" y="41" width="22" height="18" rx="3"/><path d="M66 50h10M72 45v10"/><path d="M22 50h36"/>',
     trousers: '<path d="M36 22h28l-2 56h-12l-2-34-2 34H38z"/><path d="M36 22h28M50 22v12"/>',
     tee: '<path d="M38 24l-14 8 5 11 9-4v39h24V39l9 4 5-11-14-8-8 7-8-7z"/><path d="M42 24l8 7 8-7"/>',
     coffee: '<path d="M34 30h32l-2 48H36z"/><path d="M34 30l4-8h24l4 8M44 46h12M44 58h12"/>',
@@ -223,11 +224,18 @@
   /* ======================= JOURNAL ======================= */
   var articles = [];
 
+  /* ======================= DROPS ======================= */
+  var drops = [];
+
   /* attach convenience arrays and helpers */
   function byCollection(slug) { return products.filter(function (p) { return p.collection === slug; }); }
   function get(id) { return products.filter(function (p) { return p.id === id; })[0]; }
   function getArticle(id) { return articles.filter(function (a) { return a.id === id; })[0]; }
   function collection(slug) { return collections.filter(function (c) { return c.slug === slug; })[0]; }
+  function drop(no) { for (var i = 0; i < drops.length; i++) { if (drops[i].no === no) return drops[i]; } return null; }
+  // A product's buy status: "live" (buyable), "upcoming" (notify me) or "archive".
+  // Products with no drop, or a drop not in drops.json, are treated as live.
+  function dropStatus(no) { if (no == null) return "live"; var d = drop(no); return (d && d.status) || "live"; }
 
   function slugify(name) {
     return String(name).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -241,6 +249,7 @@
     collections: collections,
     products: products,
     articles: articles,
+    drops: drops,
     site: {},
     icons: ICONS,
     art: { product: productArt, media: productMedia, scene: scene, editorial: editorial, tint: tint },
@@ -248,6 +257,8 @@
     get: get,
     getArticle: getArticle,
     collection: collection,
+    drop: drop,
+    dropStatus: dropStatus,
     money: function (n) { return "£" + (Number(n) % 1 === 0 ? n : n.toFixed(2)); }
   };
   window.BIELD = BIELD;
@@ -267,12 +278,14 @@
     getJSON("content/site.json"),
     getJSON("content/collections.json"),
     getJSON("content/products.json"),
-    getJSON("content/articles.json")
+    getJSON("content/articles.json"),
+    getJSON("content/drops.json").catch(function () { return { drops: [] }; })
   ]).then(function (res) {
     var site = res[0] || {};
     var colls = (res[1] && res[1].collections) || [];
     var rawProducts = (res[2] && res[2].products) || [];
     var arts = (res[3] && res[3].articles) || [];
+    var drps = (res[4] && res[4].drops) || [];
 
     // rebuild the arrays in place so the closures above see the new data
     collections.length = 0;
@@ -287,6 +300,9 @@
 
     articles.length = 0;
     arts.forEach(function (a) { articles.push(a); });
+
+    drops.length = 0;
+    drps.forEach(function (d) { drops.push(d); });
 
     BIELD.site = site;
     return BIELD;
