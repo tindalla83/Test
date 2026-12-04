@@ -208,6 +208,18 @@ collections:
               - { name: linkLabel, label: Link text (optional), widget: string, required: false }
               - { name: linkHref, label: Link URL, widget: string, required: false }
 
+          - name: welcome
+            label: Welcome pop-up (landing page entry)
+            widget: object
+            fields:
+              - { name: enabled, label: Show the pop-up, widget: boolean, default: true }
+              - { name: showOnce, label: Show only once per visitor, widget: boolean, default: true }
+              - { name: eyebrow, label: Kicker, widget: string, required: false }
+              - { name: title, label: Heading, widget: string }
+              - { name: body, label: "Body (**bold**, *italic* supported)", widget: markdown }
+              - { name: ctaLabel, label: Button text, widget: string }
+              - { name: ctaHref, label: Button link, widget: string }
+
           - name: home
             label: Homepage
             widget: object

@@ -258,6 +258,39 @@
     });
   }
 
+  /* ---- Welcome pop-up (landing page intro + drop model) ---- */
+  function maybeShowWelcome() {
+    var w = SITE.welcome || {};
+    if (!w.enabled) return;
+    var KEY = "bield.welcome.v1";
+    if (w.showOnce !== false) { try { if (localStorage.getItem(KEY)) return; } catch (e) {} }
+    var el = h(
+      '<div class="welcome-wrap">' +
+      '<div class="welcome-backdrop" data-welcome-close></div>' +
+      '<div class="welcome-modal" role="dialog" aria-modal="true" aria-label="Welcome to Bield">' +
+      '<button class="icon-btn welcome-modal__close" data-welcome-close aria-label="Close">' + I.close + '</button>' +
+      '<span class="welcome-modal__mark">' + MARK + '</span>' +
+      (w.eyebrow ? '<p class="eyebrow">' + esc(w.eyebrow) + '</p>' : '') +
+      '<h2>' + esc(w.title || "Welcome to Bield") + '</h2>' +
+      '<div class="welcome-modal__body prose">' + renderMarkdown(w.body || "") + '</div>' +
+      '<div class="welcome-modal__cta">' +
+      '<a class="btn btn--accent" href="' + esc(w.ctaHref || "drops.html") + '">' + esc(w.ctaLabel || "See the drops") + ' ' + I.arrow + '</a>' +
+      '<button class="btn btn--ghost" data-welcome-close>Have a look round</button>' +
+      '</div></div></div>'
+    );
+    document.body.appendChild(el);
+    document.body.style.overflow = "hidden";
+    function onKey(e) { if (e.key === "Escape") close(); }
+    function close() {
+      if (el.parentNode) el.parentNode.removeChild(el);
+      document.body.style.overflow = "";
+      document.removeEventListener("keydown", onKey);
+      try { localStorage.setItem(KEY, "1"); } catch (e) {}
+    }
+    $$("[data-welcome-close]", el).forEach(function (b) { b.addEventListener("click", close); });
+    document.addEventListener("keydown", onKey);
+  }
+
   function wireHeader() {
     var backdrop = $(".drawer-backdrop"), drawer = $(".drawer");
     function open() { drawer.classList.add("open"); backdrop.classList.add("open"); document.body.style.overflow = "hidden"; }
@@ -539,6 +572,7 @@
 
       newsletterSection();
     mountNewsletter();
+    setTimeout(maybeShowWelcome, 650);
   }
   function assure(icon, title, sub) { return '<div class="assurance__item">' + icon + '<div><b>' + esc(title) + '</b><span>' + esc(sub) + '</span></div></div>'; }
 

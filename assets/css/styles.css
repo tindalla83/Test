@@ -645,3 +645,15 @@ p { margin: 0 0 1em; }
 @media (max-width: 760px) {
   .drop-cards { grid-template-columns: repeat(2, 1fr); }
 }
+
+/* welcome pop-up (landing page intro) */
+.welcome-backdrop { position: fixed; inset: 0; background: rgba(35,34,32,.6); z-index: 110; }
+.welcome-modal { position: fixed; z-index: 111; top: 50%; left: 50%; transform: translate(-50%, -50%); width: min(520px, calc(100vw - 28px)); max-height: calc(100vh - 48px); overflow: auto; background: var(--oatmeal); border: 1px solid var(--line); border-radius: var(--radius); padding: 36px; box-shadow: var(--shadow-md); }
+.welcome-modal__close { position: absolute; top: 12px; right: 12px; }
+.welcome-modal__mark { display: inline-flex; width: 42px; height: 42px; color: var(--bracken); margin-bottom: 14px; }
+.welcome-modal__mark svg { width: 100%; height: 100%; }
+.welcome-modal h2 { font-size: clamp(23px, 3.2vw, 31px); margin-bottom: 12px; }
+.welcome-modal__body p { color: var(--ink-soft); margin-bottom: .9em; }
+.welcome-modal__body p:last-child { margin-bottom: 0; }
+.welcome-modal__cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 22px; }
+@media (max-width: 560px) { .welcome-modal { padding: 26px; } .welcome-modal__cta .btn { flex: 1; justify-content: center; } }
