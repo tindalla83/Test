@@ -219,6 +219,10 @@ collections:
               - { name: body, label: "Body (**bold**, *italic* supported)", widget: markdown }
               - { name: ctaLabel, label: Button text, widget: string }
               - { name: ctaHref, label: Button link, widget: string }
+              - { name: capture, label: "Ask for an email in the pop-up", widget: boolean, default: true }
+              - { name: captureLabel, label: Email button text, widget: string, required: false, default: "Get on the list" }
+              - { name: capturePlaceholder, label: Email box placeholder, widget: string, required: false, default: "Your email address" }
+              - { name: captureNote, label: Small print under the email box, widget: string, required: false }
 
           - name: home
             label: Homepage

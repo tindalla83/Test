@@ -264,6 +264,32 @@
     if (!w.enabled) return;
     var KEY = "bield.welcome.v1";
     if (w.showOnce !== false) { try { if (localStorage.getItem(KEY)) return; } catch (e) {} }
+
+    var n = SITE.newsletter || {};
+    var capture = !!w.capture;                       // show an email field in the pop-up?
+    var field = n.emailField || "email";
+
+    // Build the capture form (when turned on in /admin)
+    var captureHtml = capture
+      ? '<form class="subscribe welcome-modal__form" id="welcome-form">' +
+          '<input type="email" name="' + esc(field) + '" required placeholder="' + esc(w.capturePlaceholder || "Your email address") + '" aria-label="Email address">' +
+          '<input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">' +
+          '<button class="btn btn--accent" type="submit">' + esc(w.captureLabel || "Get on the list") + '</button>' +
+        '</form>' +
+        '<p class="form-note welcome-modal__note" id="welcome-note">' + esc(w.captureNote || "One short email per drop. No spam, unsubscribe anytime.") + '</p>'
+      : '';
+
+    // CTA row: when capturing, the drops link + browse become secondary; otherwise the drops link is the primary action
+    var ctaHtml = capture
+      ? '<div class="welcome-modal__cta welcome-modal__cta--links">' +
+          '<a class="link-arrow" href="' + esc(w.ctaHref || "drops.html") + '">' + esc(w.ctaLabel || "See the drops") + ' ' + I.arrow + '</a>' +
+          '<button class="link-arrow link-arrow--muted" type="button" data-welcome-close>No thanks, just looking</button>' +
+        '</div>'
+      : '<div class="welcome-modal__cta">' +
+          '<a class="btn btn--accent" href="' + esc(w.ctaHref || "drops.html") + '">' + esc(w.ctaLabel || "See the drops") + ' ' + I.arrow + '</a>' +
+          '<button class="btn btn--ghost" data-welcome-close>Have a look round</button>' +
+        '</div>';
+
     var el = h(
       '<div class="welcome-wrap">' +
       '<div class="welcome-backdrop" data-welcome-close></div>' +
@@ -273,13 +299,38 @@
       (w.eyebrow ? '<p class="eyebrow">' + esc(w.eyebrow) + '</p>' : '') +
       '<h2>' + esc(w.title || "Welcome to Bield") + '</h2>' +
       '<div class="welcome-modal__body prose">' + renderMarkdown(w.body || "") + '</div>' +
-      '<div class="welcome-modal__cta">' +
-      '<a class="btn btn--accent" href="' + esc(w.ctaHref || "drops.html") + '">' + esc(w.ctaLabel || "See the drops") + ' ' + I.arrow + '</a>' +
-      '<button class="btn btn--ghost" data-welcome-close>Have a look round</button>' +
-      '</div></div></div>'
+      captureHtml +
+      ctaHtml +
+      '</div></div>'
     );
     document.body.appendChild(el);
     document.body.style.overflow = "hidden";
+
+    // Wire the capture form (posts to the same newsletter endpoint, tagged as a drop-waitlist sign-up)
+    var form = $("#welcome-form", el);
+    if (form) {
+      var note = $("#welcome-note", el);
+      var btn = $("button[type=submit]", form);
+      var done = false;
+      function setNote(m, k) { if (note) { note.textContent = m; note.className = "form-note welcome-modal__note" + (k ? " form-note--" + k : ""); } }
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        if (form._gotcha && form._gotcha.value) return;
+        var email = (form.querySelector("input[type=email]") || {}).value || "";
+        if (!email) return;
+        if (!n.action) { setNote("Sign-up is opening soon — check back shortly.", "ok"); done = true; setTimeout(close, 1600); return; }
+        if (btn) btn.disabled = true;
+        setNote("One moment…", null);
+        var data = new FormData(form);
+        data.append("metadata__interest", "Drops waitlist (welcome)");
+        var ok = function () { done = true; setNote(n.successMessage || "You’re on the list — welcome to Bield.", "ok"); if (btn) btn.disabled = false; setTimeout(close, 1800); };
+        var fail = function () { setNote(n.errorMessage || "Sorry — something went wrong. Please try again.", "error"); if (btn) btn.disabled = false; };
+        fetch(n.action, { method: "POST", headers: { "Accept": "application/json" }, body: data })
+          .then(function (r) { if (r.ok) ok(); else fail(); })
+          .catch(function () { fetch(n.action, { method: "POST", mode: "no-cors", body: data }).then(ok).catch(fail); });
+      });
+    }
+
     function onKey(e) { if (e.key === "Escape") close(); }
     function close() {
       if (el.parentNode) el.parentNode.removeChild(el);

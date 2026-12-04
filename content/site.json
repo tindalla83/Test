@@ -11,7 +11,11 @@
     "title": "Good kit, good company — released in drops",
     "body": "Bield is a one-stop men’s shop and community, built in the north: kit worth owning, the know-how to use it and good company to get out there. (A *bield* is an old Cumbrian word for shelter.)\n\nWe don’t do endless shelves. We release in small **drops** — a handful of considered pieces, then they’re gone. Have a look at what’s coming, and tap **Notify me** on anything you want, so we can tell you the moment it lands.",
     "ctaLabel": "See the drops",
-    "ctaHref": "drops.html"
+    "ctaHref": "drops.html",
+    "capture": true,
+    "captureLabel": "Get on the list",
+    "capturePlaceholder": "Your email address",
+    "captureNote": "One short email per drop. No spam, unsubscribe anytime."
   },
   "home": {
     "heroEyebrow": "Gear · Knowledge · Craic",
