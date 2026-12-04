@@ -2,7 +2,7 @@
 
 Your storefront now has a built-in, no-code editor at **`/admin`** (e.g.
 `https://your-site.onrender.com/admin/`). You log in with GitHub, edit
-products, prices, homepage/About/Journal text and images through simple forms,
+products, prices, homepage/About/Field Notes text and images through simple forms,
 and hit **Publish**. Publishing saves the change to GitHub, and Render
 redeploys automatically — your change is live in about a minute.
 
@@ -18,8 +18,8 @@ just visit `/admin` and edit.
 | --- | --- |
 | **Products** | Every product: name, maker, collection, category, price, sale price, badges, colours, sizes, photos, and the "why / who for / sizing / gift" blurbs. Add, remove and reorder items. |
 | **Collections** | The five collections — name, tagline, description and photo. |
-| **Journal** | Journal articles — title, category, excerpt, date, and the body (with subheadings and quotes). |
-| **Site & page text** | The announcement bar, the whole homepage's wording and hero image, the About/Our Story page, the Journal page intro, and the footer. |
+| **Field Notes** | Field Notes articles — title, category, excerpt, date, and the body (with subheadings and quotes). |
+| **Site & page text** | The announcement bar, the whole homepage's wording and hero image, the About/Our Story page, the Field Notes page intro, and the footer. |
 
 Images you add through the editor are stored in `assets/img/uploads/`.
 

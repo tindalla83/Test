@@ -138,7 +138,7 @@
     { label: "Shop", href: "shop.html" },
     { label: "Collections", href: "index.html#collections" },
     { label: "Gifts", href: "gift-finder.html" },
-    { label: "Journal", href: "journal.html" },
+    { label: "Field Notes", href: "journal.html" },
     { label: "Our Story", href: "about.html" }
   ];
 
@@ -434,7 +434,7 @@
       // JOURNAL
       '<section class="section section--tight"><div class="container">' +
       '<div class="section-head"><div><p class="eyebrow">' + esc(s.journalEyebrow || "") + '</p><h2>' + esc(s.journalTitle || "") + '</h2></div>' +
-      '<a class="link-more" href="journal.html">Read the Journal ' + I.arrow + '</a></div>' +
+      '<a class="link-more" href="journal.html">Read Field Notes ' + I.arrow + '</a></div>' +
       '<div class="journal-grid">' + M.articles.slice(0, 3).map(articleCard).join("") + '</div></div></section>' +
 
       newsletterSection();
@@ -785,8 +785,8 @@
     var feature = M.articles[0];
     main.innerHTML =
       '<section class="page-hero"><div class="page-hero__media">' + M.art.scene({ id: "journal", sky: "#3E4548", mid: "#4A3B2E", fore: "#2C3B33" }) + '</div>' +
-      '<div class="container page-hero__inner"><div class="breadcrumb"><a href="index.html">Home</a> / <span>Journal</span></div>' +
-      '<h1>' + esc((SITE.journalPage || {}).title || "The Journal") + '</h1><p>' + esc((SITE.journalPage || {}).text || "") + '</p></div></section>' +
+      '<div class="container page-hero__inner"><div class="breadcrumb"><a href="index.html">Home</a> / <span>Field Notes</span></div>' +
+      '<h1>' + esc((SITE.journalPage || {}).title || "Field Notes") + '</h1><p>' + esc((SITE.journalPage || {}).text || "") + '</p></div></section>' +
       // feature
       '<section class="section"><div class="container"><a class="split" href="article.html?id=' + feature.id + '" style="text-decoration:none">' +
       '<div class="split__media">' + M.art.editorial({ base: pickBase(feature.cat), motif: feature.motif, id: 99 }) + '</div>' +
@@ -803,7 +803,7 @@
     var a = M.getArticle(param("id"));
     var main = $("#main");
     if (!a) { main.innerHTML = notFound("We couldn’t find that article."); return; }
-    document.title = a.title + " — Bield Journal";
+    document.title = a.title + " — Bield Field Notes";
     var body = typeof a.body === "string"
       ? renderMarkdown(a.body)
       : (a.body || []).map(function (b) {
@@ -814,7 +814,7 @@
         }).join("");
     main.innerHTML =
       '<article><section class="section" style="padding-bottom:0"><div class="container" style="max-width:820px">' +
-      '<div class="breadcrumb breadcrumb--dark"><a href="index.html">Home</a> / <a href="journal.html">Journal</a> / <span>' + esc(a.cat) + '</span></div>' +
+      '<div class="breadcrumb breadcrumb--dark"><a href="index.html">Home</a> / <a href="journal.html">Field Notes</a> / <span>' + esc(a.cat) + '</span></div>' +
       '<p class="eyebrow" style="margin-top:14px">' + esc(a.cat) + '</p>' +
       '<h1 style="font-size:clamp(30px,5vw,52px);max-width:20ch">' + esc(a.title) + '</h1>' +
       '<p class="article-card__meta" style="margin-top:14px">' + esc(a.date) + ' · ' + esc(a.read) + ' read</p></div></section>' +
@@ -822,7 +822,7 @@
       '<div class="prose">' + body + '</div></div></section>' +
       // more from journal
       '<section class="section section--tight" style="background:var(--bothy-cream-2)"><div class="container">' +
-      '<div class="section-head"><h2>More from the Journal</h2><a class="link-more" href="journal.html">All stories ' + I.arrow + '</a></div>' +
+      '<div class="section-head"><h2>More from Field Notes</h2><a class="link-more" href="journal.html">All stories ' + I.arrow + '</a></div>' +
       '<div class="journal-grid">' + M.articles.filter(function (x) { return x.id !== a.id; }).slice(0, 3).map(articleCard).join("") + '</div></div></section>' +
       '</article>' + newsletterSection();
     mountNewsletter();
@@ -852,7 +852,7 @@
       '<div><p class="eyebrow">' + esc(a.communityEyebrow || "") + '</p><h2>' + esc(a.communityTitle || "") + '</h2>' +
       '<p class="lede">' + esc(a.communityLede || "") + '</p>' +
       '<p>' + esc(a.communityText || "") + '</p>' +
-      '<a class="btn btn--ghost" href="journal.html">Into the Journal ' + I.arrow + '</a></div>' +
+      '<a class="btn btn--ghost" href="journal.html">Into Field Notes ' + I.arrow + '</a></div>' +
       '</div></div></section>' +
       '<section class="section section--tight"><div class="container">' +
       '<div class="section-head center" style="justify-content:center"><div><p class="eyebrow">' + esc(a.valuesEyebrow || "") + '</p><h2>' + esc(a.valuesTitle || "") + '</h2></div></div>' +

@@ -32,8 +32,8 @@ Then visit <http://localhost:8000>.
 | Collection | `collection.html?c=graft` | One of the five collections |
 | Product | `product.html?id=…` | Gallery, colour/size options, gift note, add to basket |
 | Gift finder | `gift-finder.html` | Three-tap flow: who → what he's like → budget |
-| Journal | `journal.html` | Editorial index |
-| Article | `article.html?id=…` | Journal story |
+| Field Notes | `journal.html` | Editorial index |
+| Article | `article.html?id=…` | Field Notes story |
 | Our story | `about.html` | Brand story and values |
 | Basket | `cart.html` | Line items, quantities, free-delivery progress, gift wrap |
 | Wishlist | `wishlist.html` | Saved products (per browser) |
@@ -63,7 +63,7 @@ JSON over `fetch`, view it through a local server (see above), not by opening
 ## Editing the site (no code)
 
 There's a built-in editor at **`/admin`** for changing products, prices,
-homepage/About/Journal text and images through forms — no code, no touching
+homepage/About/Field Notes text and images through forms — no code, no touching
 files. Publishing saves to GitHub and Render redeploys automatically. It needs a
 short one-time login setup; full instructions are in
 [`ADMIN.md`](ADMIN.md). You can still edit `content/*.json` by hand if you

@@ -123,14 +123,14 @@ collections:
                   - { name: fore, label: Foreground, widget: string, required: false }
                   - { name: accent, label: Accent, widget: string, required: false }
 
-  # ───────────────────────────── JOURNAL ──────────────────────────────
+  # ─────────────────────────── FIELD NOTES ────────────────────────────
   - name: articles
-    label: Journal
+    label: Field Notes
     label_singular: Article
-    description: Journal stories.
+    description: Field Notes stories.
     files:
       - name: list
-        label: Journal articles
+        label: Field Notes articles
         file: content/articles.json
         fields:
           - name: articles
@@ -157,7 +157,7 @@ collections:
   # ───────────────────────── SITE & PAGE COPY ─────────────────────────
   - name: site
     label: Site & page text
-    description: Homepage, About and Journal wording, the announcement bar and footer.
+    description: Homepage, About and Field Notes wording, the announcement bar and footer.
     files:
       - name: settings
         label: Site & page text
@@ -213,11 +213,11 @@ collections:
               - { name: communityTitle, label: "Community band — heading", widget: string }
               - { name: communityLede, label: "Community band — lead text", widget: text }
               - { name: communityText, label: "Community band — text", widget: text }
-              - { name: journalEyebrow, label: "Journal band — kicker", widget: string }
-              - { name: journalTitle, label: "Journal band — heading", widget: string }
+              - { name: journalEyebrow, label: "Field Notes band — kicker", widget: string }
+              - { name: journalTitle, label: "Field Notes band — heading", widget: string }
 
           - name: journalPage
-            label: Journal page header
+            label: Field Notes page header
             widget: object
             fields:
               - { name: title, label: Heading, widget: string }
