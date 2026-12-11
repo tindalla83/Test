@@ -305,6 +305,9 @@
     );
     document.body.appendChild(el);
     document.body.style.overflow = "hidden";
+    // Mark as seen the moment it shows, so it only ever appears once per visitor —
+    // even if they leave via the "See the drops" link rather than closing it.
+    if (w.showOnce !== false) { try { localStorage.setItem(KEY, "1"); } catch (e) {} }
 
     // Wire the capture form (posts to the same newsletter endpoint, tagged as a drop-waitlist sign-up)
     var form = $("#welcome-form", el);
