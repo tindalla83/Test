@@ -1,4 +1,14 @@
 {
+  "theme": {
+    "accent": "#9A5B2E",
+    "accentDark": "#7E4A26",
+    "dark": "#3E4548",
+    "footer": "#4A3B2E",
+    "background": "#E8E4DC",
+    "panel": "#DEDAD1",
+    "sage": "#8D9478",
+    "sale": "#D9A317"
+  },
   "announcement": {
     "text": "Free UK delivery over £75 · free gift wrap on everything",
     "linkLabel": "Find his gift in 3 taps →",

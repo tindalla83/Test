@@ -274,6 +274,27 @@
     });
   }
 
+  // Apply editable brand colours (set in /admin → Theme & colours) by overriding
+  // the palette CSS variables. Anything left blank keeps the stylesheet default.
+  function applyTheme(theme) {
+    if (!theme) return;
+    var map = {
+      accent: "--bracken",          // buttons, links, logo mark, hovers
+      accentDark: "--bracken-dk",   // darker accent (button hover)
+      dark: "--slate",              // body text, nav, dark buttons & panels
+      footer: "--peat",             // footer / deep panels
+      background: "--limestone",    // page background
+      panel: "--limestone-96",      // cards, panels, form fields
+      sage: "--lichen",             // sage-green decorative bits
+      sale: "--gorse"               // sale tags
+    };
+    var root = document.documentElement;
+    Object.keys(map).forEach(function (k) {
+      var v = theme[k];
+      if (v && String(v).trim()) root.style.setProperty(map[k], String(v).trim());
+    });
+  }
+
   window.BIELD_READY = Promise.all([
     getJSON("content/site.json"),
     getJSON("content/collections.json"),
@@ -282,6 +303,7 @@
     getJSON("content/drops.json").catch(function () { return { drops: [] }; })
   ]).then(function (res) {
     var site = res[0] || {};
+    applyTheme(site.theme);
     var colls = (res[1] && res[1].collections) || [];
     var rawProducts = (res[2] && res[2].products) || [];
     var arts = (res[3] && res[3].articles) || [];
