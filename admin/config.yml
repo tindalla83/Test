@@ -296,6 +296,37 @@ collections:
               - { name: heroImage, label: Hero — image (leave blank for the drawn scene), widget: image, required: false }
               - { name: heroImageAlt, label: Hero — image description, widget: string, required: false }
 
+          - name: pages
+            label: Other page headers (Shop, Gifts, Wishlist, Account)
+            widget: object
+            collapsed: true
+            summary: Utility page hero images
+            fields:
+              - name: shop
+                label: Shop page hero
+                widget: object
+                fields:
+                  - { name: heroImage, label: Image (blank = drawn scene), widget: image, required: false }
+                  - { name: heroImageAlt, label: Image description, widget: string, required: false }
+              - name: giftFinder
+                label: Gift finder page hero
+                widget: object
+                fields:
+                  - { name: heroImage, label: Image (blank = drawn scene), widget: image, required: false }
+                  - { name: heroImageAlt, label: Image description, widget: string, required: false }
+              - name: wishlist
+                label: Wishlist page hero
+                widget: object
+                fields:
+                  - { name: heroImage, label: Image (blank = drawn scene), widget: image, required: false }
+                  - { name: heroImageAlt, label: Image description, widget: string, required: false }
+              - name: account
+                label: Account page hero
+                widget: object
+                fields:
+                  - { name: heroImage, label: Image (blank = drawn scene), widget: image, required: false }
+                  - { name: heroImageAlt, label: Image description, widget: string, required: false }
+
           - name: product
             label: Product page tabs
             widget: object

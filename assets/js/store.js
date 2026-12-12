@@ -43,6 +43,14 @@
       ? '<img src="' + esc(c.image) + '" alt="' + esc(c.imageAlt || c.name) + '" loading="lazy">'
       : M.art.scene(Object.assign({ id: c.slug }, c.scene));
   }
+  // Editable hero media for the utility pages (Shop, Gift finder, Wishlist, Account).
+  // Reads SITE.pages[key].heroImage; blank falls back to the drawn scene.
+  function pageHeroMedia(key, scene) {
+    var hp = (SITE.pages || {})[key] || {};
+    return hp.heroImage
+      ? '<div class="page-hero__media page-hero__media--photo"><img src="' + esc(hp.heroImage) + '" alt="' + esc(hp.heroImageAlt || "") + '"></div>'
+      : '<div class="page-hero__media">' + M.art.scene(scene) + '</div>';
+  }
 
   /* ---------------- UI icons ---------------- */
   var I = {
@@ -652,7 +660,7 @@
       { k: "120+", label: "£120 and up", t: function (p) { return p.price >= 120; } }];
 
     main.innerHTML =
-      '<section class="page-hero"><div class="page-hero__media page-hero__media--photo"><img src="assets/img/brand/shop-hero.jpg" alt="Rolling fellside with drystone walls and a lane"></div>' +
+      '<section class="page-hero">' + pageHeroMedia("shop", { id: "shop", sky: "#3E4548", mid: "#4A3B2E", fore: "#2C3B33" }) +
       '<div class="container page-hero__inner"><div class="breadcrumb"><a href="index.html">Home</a> / <span>Shop</span></div>' +
       '<h1>' + (state.search ? "Search “" + esc(state.search) + "”" : "The whole shop") + '</h1>' +
       '<p>Curated kit across clothing, gear, gifts and grooming — every piece chosen by people who’ve used it.</p></div></section>' +
@@ -946,7 +954,7 @@
     ];
 
     main.innerHTML =
-      '<section class="page-hero" style="padding-block:clamp(40px,6vw,72px)"><div class="page-hero__media page-hero__media--photo"><img src="assets/img/brand/giftfinder-hero.jpg" alt="Folded wool knitwear, close up"></div>' +
+      '<section class="page-hero" style="padding-block:clamp(40px,6vw,72px)">' + pageHeroMedia("giftFinder", { id: "gf", sky: "#3E4548", mid: "#4A3B2E", fore: "#2C3B33", accent: "#9A5B2E" }) +
       '<div class="container page-hero__inner center mx-auto"><p class="eyebrow eyebrow--light">The gift finder</p>' +
       '<h1>His gift, in three taps</h1><p class="mx-auto" style="margin-inline:auto">He says he doesn’t want anything. He does. Answer three quick questions and we’ll find it — then wrap it with a card.</p></div></section>' +
       '<section class="section"><div class="container">' +
@@ -1181,7 +1189,7 @@
     var main = $("#main");
     var items = Wish.ids.map(M.get).filter(Boolean);
     main.innerHTML =
-      '<section class="page-hero" style="padding-block:clamp(40px,6vw,72px)"><div class="page-hero__media page-hero__media--photo"><img src="assets/img/brand/wishlist-hero.jpg" alt="Sheep grazing on a fellside"></div>' +
+      '<section class="page-hero" style="padding-block:clamp(40px,6vw,72px)">' + pageHeroMedia("wishlist", { id: "wish", sky: "#3E4548", mid: "#4A3B2E", fore: "#2C3B33" }) +
       '<div class="container page-hero__inner"><div class="breadcrumb"><a href="index.html">Home</a> / <span>Wishlist</span></div>' +
       '<h1>Your wishlist</h1><p>Save the things he’d love. Share the list, or send it to whoever’s asking what to get you.</p></div></section>' +
       '<section class="section"><div class="container">' +
@@ -1192,7 +1200,7 @@
   function renderAccount() {
     var main = $("#main");
     main.innerHTML =
-      '<section class="page-hero" style="padding-block:clamp(40px,6vw,72px)"><div class="page-hero__media page-hero__media--photo"><img src="assets/img/brand/account-hero.jpg" alt="A walker on a path through open fields"></div>' +
+      '<section class="page-hero" style="padding-block:clamp(40px,6vw,72px)">' + pageHeroMedia("account", { id: "acct", sky: "#3E4548", mid: "#4A3B2E", fore: "#2C3B33" }) +
       '<div class="container page-hero__inner"><div class="breadcrumb"><a href="index.html">Home</a> / <span>Account</span></div>' +
       '<h1>Your account</h1><p>Sign in to track orders, save wishlists and set gift reminders for the dates that matter.</p></div></section>' +
       '<section class="section"><div class="container" style="max-width:440px">' +
