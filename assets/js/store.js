@@ -1221,7 +1221,11 @@
   function newsletterSection() {
     var n = SITE.newsletter || {};
     var field = n.emailField || "email";
-    return '<section class="section newsletter newsletter--photo" style="background-image:linear-gradient(rgba(42,36,30,.86),rgba(42,36,30,.9)),url(assets/img/brand/newsletter-bg.jpg)"><div class="container"><div class="newsletter__inner">' +
+    // Editable band background (set in /admin → Newsletter). Blank = solid dark band.
+    var bg = n.backgroundImage
+      ? ' newsletter--photo" style="background-image:linear-gradient(rgba(42,36,30,.86),rgba(42,36,30,.9)),url(' + esc(n.backgroundImage) + ')'
+      : '';
+    return '<section class="section newsletter' + bg + '"><div class="container"><div class="newsletter__inner">' +
       '<p class="eyebrow eyebrow--light">' + esc(n.eyebrow || "Field notes") + '</p><h2>' + esc(n.title || "") + '</h2>' +
       '<p>' + esc(n.blurb || "") + '</p>' +
       '<form class="subscribe" id="newsletter-form">' +

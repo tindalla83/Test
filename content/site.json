@@ -177,6 +177,7 @@
     "title": "Good kit, worth knowing about",
     "blurb": "A weekly note — trail guides, honest kit tests and the odd gift idea. No fake urgency, unsubscribe anytime.",
     "note": "Prefer gift ideas only? You can pick that after you sign up.",
+    "backgroundImage": "assets/img/brand/newsletter-bg.jpg",
     "action": "",
     "emailField": "email",
     "successMessage": "You’re on the list — welcome to Bield. Check your inbox to confirm.",

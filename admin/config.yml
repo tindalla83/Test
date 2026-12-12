@@ -389,6 +389,7 @@ collections:
               - { name: title, label: Heading, widget: string }
               - { name: blurb, label: Text, widget: text }
               - { name: note, label: Small note under the form, widget: string, required: false }
+              - { name: backgroundImage, label: "Band background image (blank = plain dark band)", widget: image, required: false }
               - { name: action, label: "Form endpoint URL (from your email provider — see ADMIN.md)", widget: string, required: false }
               - { name: emailField, label: "Email field name (email for most; EMAIL for Mailchimp)", widget: string, default: "email" }
               - { name: successMessage, label: Success message, widget: string }
