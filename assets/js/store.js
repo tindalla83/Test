@@ -619,6 +619,18 @@
       '<a class="link-more" href="shop.html?sort=new">See what’s new ' + I.arrow + '</a></div>' +
       grid(newest) + '</div></section>' : "") +
 
+      // LOOKBOOK (editorial menswear)
+      ((s.lookbook && s.lookbook.length)
+        ? '<section class="section lookbook"><div class="container">' +
+          '<div class="section-head"><div><p class="eyebrow">' + esc(s.lookbookEyebrow || "Out there") + '</p><h2>' + esc(s.lookbookTitle || "Dressed for the fell") + '</h2></div>' +
+          '<a class="link-more" href="shop.html">Shop the look ' + I.arrow + '</a></div>' +
+          '<div class="lookbook-grid">' + s.lookbook.map(function (it) {
+            return '<a class="lookbook-card" href="' + esc(it.href || "shop.html") + '">' +
+              '<img src="' + esc(it.image) + '" alt="' + esc(it.alt || "") + '" loading="lazy">' +
+              (it.caption ? '<span class="lookbook-card__cap">' + esc(it.caption) + '</span>' : '') + '</a>';
+          }).join("") + '</div></div></section>'
+        : "") +
+
       // COMMUNITY (more than a shop)
       '<section class="section" style="background:var(--sand)"><div class="container"><div class="split">' +
       '<div class="split__media" style="background:var(--oatmeal);display:grid;place-items:center;box-shadow:none;border:1px solid var(--line);padding:12%">' +

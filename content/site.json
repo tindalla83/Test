@@ -88,6 +88,28 @@
     "bestsellersTitle": "This season’s bestsellers",
     "justInEyebrow": "Fresh off the fell",
     "justInTitle": "Just in",
+    "lookbookEyebrow": "Out there",
+    "lookbookTitle": "Dressed for the fell",
+    "lookbook": [
+      {
+        "image": "assets/img/brand/lookbook/fell-tweed.jpg",
+        "alt": "A man in a tweed flat cap and brown jacket looking over a misty valley",
+        "caption": "Tweed & wool, built for weather",
+        "href": "collection.html?c=fellside"
+      },
+      {
+        "image": "assets/img/brand/lookbook/forest-plaid.jpg",
+        "alt": "A man in a plaid overshirt in an autumn forest",
+        "caption": "Layers for the in-between days",
+        "href": "shop.html"
+      },
+      {
+        "image": "assets/img/brand/lookbook/fell-golden.jpg",
+        "alt": "A man in a dark jacket on open fellside in golden light",
+        "caption": "Out past the last wall",
+        "href": "collection.html?c=off-shift"
+      }
+    ],
     "communityEyebrow": "Kit, knowledge & good company",
     "communityTitle": "More than a shop",
     "communityLede": "Bield is a community as much as a shop — route guides, honest kit tests, meet-ups and good company for men who want to get out there and lead.",

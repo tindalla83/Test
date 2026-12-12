@@ -268,6 +268,19 @@ collections:
               - { name: bestsellersTitle, label: "Bestsellers — heading", widget: string }
               - { name: justInEyebrow, label: "Just in — kicker", widget: string }
               - { name: justInTitle, label: "Just in — heading", widget: string }
+              - { name: lookbookEyebrow, label: "Lookbook — kicker", widget: string, required: false }
+              - { name: lookbookTitle, label: "Lookbook — heading", widget: string, required: false }
+              - name: lookbook
+                label: "Lookbook images (leave empty to hide the row)"
+                widget: list
+                required: false
+                label_singular: Image
+                summary: "{{fields.caption}}"
+                fields:
+                  - { name: image, label: Photo, widget: image }
+                  - { name: alt, label: Photo description (accessibility), widget: string, required: false }
+                  - { name: caption, label: Caption (optional, shown on the image), widget: string, required: false }
+                  - { name: href, label: "Links to (e.g. shop.html or collection.html?c=fellside)", widget: string, required: false, default: "shop.html" }
               - { name: communityEyebrow, label: "Community band — kicker", widget: string }
               - { name: communityTitle, label: "Community band — heading", widget: string }
               - { name: communityLede, label: "Community band — lead text", widget: text }
