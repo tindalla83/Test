@@ -32,7 +32,8 @@
       "why": "Our own chore jacket in 300g Brisbane Moss canvas, sewn in Blackburn.",
       "whoFor": "",
       "sizing": "",
-      "giftBecause": ""
+      "giftBecause": "",
+      "colorNames": []
     },
     {
       "name": "Waxed field jacket",
@@ -66,11 +67,12 @@
       "why": "The jacket every northern man wants — our own, in Halley Stevensons waxed cotton.",
       "whoFor": "",
       "sizing": "",
-      "giftBecause": ""
+      "giftBecause": "",
+      "colorNames": []
     },
     {
-      "name": "Oak bark Dartmoor belt",
-      "maker": "Tanner Bates",
+      "name": "Dartmoor belt",
+      "maker": "Bield",
       "collection": "graft",
       "category": "Accessories",
       "drop": 1,
@@ -82,12 +84,12 @@
       "icon": "belt",
       "colors": [
         {
-          "name": "Bark",
-          "hex": "#8D8D8D"
+          "name": "Brown",
+          "hex": "#a1581b"
         },
         {
-          "name": "Peat",
-          "hex": "#4B3B2E"
+          "name": "Black",
+          "hex": "#090702"
         }
       ],
       "sizes": [
@@ -104,7 +106,11 @@
       "why": "Oak-bark leather, made in Devon, with a repair promise. Buy it once.\n\nThe hides are known as “full-grain” which means that the skin surface is as it came off the cow, just without the hair. The surface of the skin has not been buffed. This leaves all the character that were naturally on the cow’s skin; scars, blemishes etc. As a result, each product is unique to the owner. No two the same",
       "whoFor": "The Grafter",
       "sizing": "Made in 5 sizes XSmall, Small, Medium, Large and XLarge. There are 7 holes 1\" apart with the centre holes at: X Small 31\" Small 33\" Medium 36\" and Large 39\". The 7 holes cover 3\" in each direction eg: X Small 28-34\", Small 30-36\", Medium 33-39\", Large 36-42\".",
-      "giftBecause": "Oak Bark Tanned Full Grain leather cut from the hide in one piece 5 mm thick. Combine this with a harness buckle in solid brass or nickel plated solid brass and you will get a belt thats made to last.\n\n5mm oak bark tanned leather\nSand-cast buckles made in a West Midlands foundry \nHand peened copper rivets\nBelt width 1.5”"
+      "giftBecause": "Oak Bark Tanned Full Grain leather cut from the hide in one piece 5 mm thick. Combine this with a harness buckle in solid brass or nickel plated solid brass and you will get a belt thats made to last.\n\n5mm oak bark tanned leather\nSand-cast buckles made in a West Midlands foundry \nHand peened copper rivets\nBelt width 1.5”",
+      "colorNames": [
+        "Clay",
+        "Moss"
+      ]
     },
     {
       "name": "British wool flat cap",
@@ -135,7 +141,8 @@
       "why": "British wool, woven and made in England by a Manchester hatmaker since 1903.",
       "whoFor": "",
       "sizing": "",
-      "giftBecause": ""
+      "giftBecause": "",
+      "colorNames": []
     },
     {
       "name": "Tooled traditional clogs",
@@ -163,7 +170,8 @@
       "why": "Hand-made clogs from a West Yorkshire family firm — the most northern thing on your feet.",
       "whoFor": "",
       "sizing": "",
-      "giftBecause": ""
+      "giftBecause": "",
+      "colorNames": []
     },
     {
       "name": "Canvas & leather field bag",
@@ -192,7 +200,8 @@
       "why": "Hand-made in Carlisle, ten minutes from where Bield began.",
       "whoFor": "",
       "sizing": "",
-      "giftBecause": ""
+      "giftBecause": "",
+      "colorNames": []
     },
     {
       "name": "Sheffield Barlow pocket knife",
@@ -215,7 +224,8 @@
       "why": "Steel City heritage: a classic Barlow pocket knife from Sheffield.",
       "whoFor": "",
       "sizing": "",
-      "giftBecause": ""
+      "giftBecause": "",
+      "colorNames": []
     },
     {
       "name": "Braemar Hybrid Ventile smock",
@@ -247,7 +257,8 @@
       "why": "A Scottish-made Ventile smock — breathable, tough, built for the worst of it.",
       "whoFor": "",
       "sizing": "",
-      "giftBecause": ""
+      "giftBecause": "",
+      "colorNames": []
     },
     {
       "name": "Keld walking boot",
@@ -283,7 +294,8 @@
       "why": "Yorkshire-made walking boots you can resole for a lifetime of hills.",
       "whoFor": "",
       "sizing": "",
-      "giftBecause": ""
+      "giftBecause": "",
+      "colorNames": []
     },
     {
       "name": "Mohair trekking socks",
@@ -317,7 +329,8 @@
       "why": "Warm mohair socks that wick, cushion and keep going.",
       "whoFor": "",
       "sizing": "",
-      "giftBecause": ""
+      "giftBecause": "",
+      "colorNames": []
     },
     {
       "name": "Ford quarter-zip merino",
@@ -349,7 +362,8 @@
       "why": "A fine merino quarter-zip, knitted in England.",
       "whoFor": "",
       "sizing": "",
-      "giftBecause": ""
+      "giftBecause": "",
+      "colorNames": []
     },
     {
       "name": "Bield fell beanie",
@@ -382,7 +396,8 @@
       "why": "Our own British-wool beanie for cold starts.",
       "whoFor": "",
       "sizing": "",
-      "giftBecause": ""
+      "giftBecause": "",
+      "colorNames": []
     },
     {
       "name": "Kendal Mint Cake pocket tin",
@@ -400,7 +415,8 @@
       "why": "The original Lakeland energy hit, in a pocket tin.",
       "whoFor": "",
       "sizing": "",
-      "giftBecause": ""
+      "giftBecause": "",
+      "colorNames": []
     },
     {
       "name": "Makers Stitch cable crew",
@@ -436,7 +452,8 @@
       "why": "A proper cable crew, knitted in England.",
       "whoFor": "",
       "sizing": "",
-      "giftBecause": ""
+      "giftBecause": "",
+      "colorNames": []
     },
     {
       "name": "Mountain zip-neck jumper",
@@ -468,7 +485,8 @@
       "why": "A warm zip-neck for town and tops alike, made in England.",
       "whoFor": "",
       "sizing": "",
-      "giftBecause": ""
+      "giftBecause": "",
+      "colorNames": []
     },
     {
       "name": "Fred brogue boot",
@@ -504,7 +522,8 @@
       "why": "Goodyear-welted brogue boots from Grenson — resoleable and handsome.",
       "whoFor": "",
       "sizing": "",
-      "giftBecause": ""
+      "giftBecause": "",
+      "colorNames": []
     },
     {
       "name": "Longden lambswool flat cap",
@@ -535,7 +554,8 @@
       "why": "A smarter lambswool cap from England's oldest hatmaker.",
       "whoFor": "",
       "sizing": "",
-      "giftBecause": ""
+      "giftBecause": "",
+      "colorNames": []
     },
     {
       "name": "Oak bark Devon belt, made to measure",
@@ -562,7 +582,8 @@
       "why": "Oak-bark leather, cut to your waist and made in Devon.",
       "whoFor": "",
       "sizing": "",
-      "giftBecause": ""
+      "giftBecause": "",
+      "colorNames": []
     },
     {
       "name": "Herringbone wool throw",
@@ -593,7 +614,8 @@
       "why": "A herringbone wool throw, woven in Yorkshire by Abraham Moon.",
       "whoFor": "",
       "sizing": "",
-      "giftBecause": ""
+      "giftBecause": "",
+      "colorNames": []
     },
     {
       "name": "Carvetii coffee, 250g",
@@ -613,7 +635,8 @@
       "why": "Cumbrian-roasted coffee for the home brew.",
       "whoFor": "",
       "sizing": "",
-      "giftBecause": ""
+      "giftBecause": "",
+      "colorNames": []
     },
     {
       "name": "Herdy Marra mug",
@@ -640,7 +663,8 @@
       "why": "A cheerful Lakeland mug that holds a proper brew.",
       "whoFor": "",
       "sizing": "",
-      "giftBecause": ""
+      "giftBecause": "",
+      "colorNames": []
     },
     {
       "name": "Be The Maker belt kit",
@@ -663,7 +687,8 @@
       "why": "Make your own oak-bark belt — a kit from Tanner Bates.",
       "whoFor": "",
       "sizing": "",
-      "giftBecause": ""
+      "giftBecause": "",
+      "colorNames": []
     },
     {
       "name": "Bield loopback sweatshirt",
@@ -699,7 +724,8 @@
       "why": "Our own loopback sweatshirt — the easy Sunday layer.",
       "whoFor": "",
       "sizing": "",
-      "giftBecause": ""
+      "giftBecause": "",
+      "colorNames": []
     },
     {
       "name": "The Brew",
@@ -724,7 +750,8 @@
       "why": "The stocking-filler box: Carvetii coffee, a Herdy mug and Kendal Mint Cake — all Cumbrian.",
       "whoFor": "",
       "sizing": "",
-      "giftBecause": ""
+      "giftBecause": "",
+      "colorNames": []
     },
     {
       "name": "The Fell Day",
@@ -749,7 +776,8 @@
       "why": "Everything for a cold walk except the weather: mohair socks, a Bield beanie and mint cake.",
       "whoFor": "",
       "sizing": "",
-      "giftBecause": ""
+      "giftBecause": "",
+      "colorNames": []
     },
     {
       "name": "The Keeper",
@@ -774,7 +802,8 @@
       "why": "Father's Day, sorted: an oak-bark belt for life, a wool cap and proper socks.",
       "whoFor": "",
       "sizing": "",
-      "giftBecause": ""
+      "giftBecause": "",
+      "colorNames": []
     },
     {
       "name": "Off Shift Sunday",
@@ -799,7 +828,8 @@
       "why": "For the sofa after the fell: a wool throw, Carvetii coffee and a Herdy mug.",
       "whoFor": "",
       "sizing": "",
-      "giftBecause": ""
+      "giftBecause": "",
+      "colorNames": []
     }
   ]
 }
