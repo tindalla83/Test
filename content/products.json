@@ -82,7 +82,10 @@
         "most-gifted"
       ],
       "icon": "belt",
-      "colorNames": [],
+      "colorNames": [
+        "Clay",
+        "Moss"
+      ],
       "sizes": [
         "Xsmall 28-34\" (70-85cm)",
         "Small 30-36\" (75-90cm)",
