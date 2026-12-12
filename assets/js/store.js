@@ -508,8 +508,11 @@
   });
 
   function articleCard(a) {
+    var media = a.image
+      ? '<img src="' + esc(a.image) + '" alt="' + esc(a.imageAlt || a.title) + '" loading="lazy">'
+      : M.art.editorial({ base: pickBase(a.cat), motif: a.motif, id: a.id.length });
     return '<a class="article-card" href="article.html?id=' + a.id + '">' +
-      '<div class="article-card__media">' + M.art.editorial({ base: pickBase(a.cat), motif: a.motif, id: a.id.length }) + '</div>' +
+      '<div class="article-card__media' + (a.image ? ' article-card__media--photo' : '') + '">' + media + '</div>' +
       '<span class="article-card__cat">' + esc(a.cat) + '</span>' +
       '<h3>' + esc(a.title) + '</h3><p>' + esc(a.excerpt) + '</p>' +
       '<span class="article-card__meta">' + esc(a.date) + ' · ' + esc(a.read) + ' read</span></a>';
@@ -590,7 +593,7 @@
       grid(gifted) + '</div></section>' +
 
       // GIFT BAND
-      '<section class="section"><div class="container"><div class="giftband"><div class="giftband__inner">' +
+      '<section class="section"><div class="container"><div class="giftband giftband--photo" style="background-image:linear-gradient(rgba(42,36,30,.82),rgba(42,36,30,.86)),url(assets/img/brand/giftband-bg.jpg)"><div class="giftband__inner">' +
       '<div><p class="eyebrow eyebrow--light">' + esc(s.giftBandEyebrow || "") + '</p><h2>' + esc(s.giftBandTitle || "") + '</h2>' +
       '<p>' + esc(s.giftBandText || "") + '</p>' +
       '<a class="btn btn--light" href="gift-finder.html" style="margin-top:8px">Start the gift finder ' + I.arrow + '</a></div>' +
@@ -649,7 +652,7 @@
       { k: "120+", label: "£120 and up", t: function (p) { return p.price >= 120; } }];
 
     main.innerHTML =
-      '<section class="page-hero"><div class="page-hero__media">' + M.art.scene({ id: "shop", sky: "#3E4548", mid: "#4A3B2E", fore: "#2C3B33" }) + '</div>' +
+      '<section class="page-hero"><div class="page-hero__media page-hero__media--photo"><img src="assets/img/brand/shop-hero.jpg" alt="Rolling fellside with drystone walls and a lane"></div>' +
       '<div class="container page-hero__inner"><div class="breadcrumb"><a href="index.html">Home</a> / <span>Shop</span></div>' +
       '<h1>' + (state.search ? "Search “" + esc(state.search) + "”" : "The whole shop") + '</h1>' +
       '<p>Curated kit across clothing, gear, gifts and grooming — every piece chosen by people who’ve used it.</p></div></section>' +
@@ -943,7 +946,7 @@
     ];
 
     main.innerHTML =
-      '<section class="page-hero" style="padding-block:clamp(40px,6vw,72px)"><div class="page-hero__media">' + M.art.scene({ id: "gf", sky: "#3E4548", mid: "#4A3B2E", fore: "#2C3B33", accent: "#9A5B2E" }) + '</div>' +
+      '<section class="page-hero" style="padding-block:clamp(40px,6vw,72px)"><div class="page-hero__media page-hero__media--photo"><img src="assets/img/brand/giftfinder-hero.jpg" alt="Folded wool knitwear, close up"></div>' +
       '<div class="container page-hero__inner center mx-auto"><p class="eyebrow eyebrow--light">The gift finder</p>' +
       '<h1>His gift, in three taps</h1><p class="mx-auto" style="margin-inline:auto">He says he doesn’t want anything. He does. Answer three quick questions and we’ll find it — then wrap it with a card.</p></div></section>' +
       '<section class="section"><div class="container">' +
@@ -1025,13 +1028,16 @@
   function renderJournal() {
     var main = $("#main");
     var feature = M.articles[0];
+    var jp = SITE.journalPage || {};
     main.innerHTML =
-      '<section class="page-hero"><div class="page-hero__media">' + M.art.scene({ id: "journal", sky: "#3E4548", mid: "#4A3B2E", fore: "#2C3B33" }) + '</div>' +
+      '<section class="page-hero">' + (jp.heroImage
+        ? '<div class="page-hero__media page-hero__media--photo"><img src="' + esc(jp.heroImage) + '" alt="' + esc(jp.heroImageAlt || "") + '"></div>'
+        : '<div class="page-hero__media">' + M.art.scene({ id: "journal", sky: "#3E4548", mid: "#4A3B2E", fore: "#2C3B33" }) + '</div>') +
       '<div class="container page-hero__inner"><div class="breadcrumb"><a href="index.html">Home</a> / <span>Field Notes</span></div>' +
       '<h1>' + esc((SITE.journalPage || {}).title || "Field Notes") + '</h1><p>' + esc((SITE.journalPage || {}).text || "") + '</p></div></section>' +
       // feature
       '<section class="section"><div class="container"><a class="split" href="article.html?id=' + feature.id + '" style="text-decoration:none">' +
-      '<div class="split__media">' + M.art.editorial({ base: pickBase(feature.cat), motif: feature.motif, id: 99 }) + '</div>' +
+      '<div class="split__media' + (feature.image ? ' split__media--photo' : '') + '">' + (feature.image ? '<img src="' + esc(feature.image) + '" alt="' + esc(feature.imageAlt || feature.title) + '">' : M.art.editorial({ base: pickBase(feature.cat), motif: feature.motif, id: 99 })) + '</div>' +
       '<div><span class="article-card__cat">' + esc(feature.cat) + '</span>' +
       '<h2 style="font-size:clamp(28px,4vw,44px);margin:10px 0 12px">' + esc(feature.title) + '</h2>' +
       '<p class="lede">' + esc(feature.excerpt) + '</p>' +
@@ -1060,7 +1066,7 @@
       '<p class="eyebrow" style="margin-top:14px">' + esc(a.cat) + '</p>' +
       '<h1 style="font-size:clamp(30px,5vw,52px);max-width:20ch">' + esc(a.title) + '</h1>' +
       '<p class="article-card__meta" style="margin-top:14px">' + esc(a.date) + ' · ' + esc(a.read) + ' read</p></div></section>' +
-      '<section class="section" style="padding-top:32px"><div class="container"><figure style="max-width:960px;margin:0 auto 40px"><div style="border-radius:var(--radius-lg);overflow:hidden;border:1px solid var(--line);aspect-ratio:16/9">' + M.art.editorial({ base: pickBase(a.cat), motif: a.motif, id: 88 }) + '</div></figure>' +
+      '<section class="section" style="padding-top:32px"><div class="container"><figure style="max-width:960px;margin:0 auto 40px"><div class="article-hero-media" style="border-radius:var(--radius-lg);overflow:hidden;border:1px solid var(--line);aspect-ratio:16/9">' + (a.image ? '<img src="' + esc(a.image) + '" alt="' + esc(a.imageAlt || a.title) + '">' : M.art.editorial({ base: pickBase(a.cat), motif: a.motif, id: 88 })) + '</div></figure>' +
       '<div class="prose">' + body + '</div></div></section>' +
       // more from journal
       '<section class="section section--tight" style="background:var(--bothy-cream-2)"><div class="container">' +
@@ -1100,7 +1106,7 @@
       '<div class="section-head center" style="justify-content:center"><div><p class="eyebrow">' + esc(a.valuesEyebrow || "") + '</p><h2>' + esc(a.valuesTitle || "") + '</h2></div></div>' +
       '<div class="grid-3">' + values + '</div></div></section>' +
       '<section class="section" style="background:var(--sand)"><div class="container"><div class="split split--reverse">' +
-      '<div class="split__media">' + M.art.scene({ id: "curation", sky: "#4A3B2E", mid: "#8D9478", fore: "#2C3B33", accent: "#9A5B2E" }) + '</div>' +
+      '<div class="split__media' + (a.curationImage ? ' split__media--photo' : '') + '">' + (a.curationImage ? '<img src="' + esc(a.curationImage) + '" alt="' + esc(a.curationImageAlt || "") + '" loading="lazy">' : M.art.scene({ id: "curation", sky: "#4A3B2E", mid: "#8D9478", fore: "#2C3B33", accent: "#9A5B2E" })) + '</div>' +
       '<div><p class="eyebrow">' + esc(a.curationEyebrow || "") + '</p><h2>' + esc(a.curationTitle || "") + '</h2>' +
       '<p class="lede">' + esc(a.curationLede || "") + '</p>' +
       '<p>' + esc(a.curationText || "") + '</p>' +
@@ -1175,7 +1181,7 @@
     var main = $("#main");
     var items = Wish.ids.map(M.get).filter(Boolean);
     main.innerHTML =
-      '<section class="page-hero" style="padding-block:clamp(40px,6vw,72px)"><div class="page-hero__media">' + M.art.scene({ id: "wish", sky: "#3E4548", mid: "#4A3B2E", fore: "#2C3B33" }) + '</div>' +
+      '<section class="page-hero" style="padding-block:clamp(40px,6vw,72px)"><div class="page-hero__media page-hero__media--photo"><img src="assets/img/brand/wishlist-hero.jpg" alt="Sheep grazing on a fellside"></div>' +
       '<div class="container page-hero__inner"><div class="breadcrumb"><a href="index.html">Home</a> / <span>Wishlist</span></div>' +
       '<h1>Your wishlist</h1><p>Save the things he’d love. Share the list, or send it to whoever’s asking what to get you.</p></div></section>' +
       '<section class="section"><div class="container">' +
@@ -1186,7 +1192,7 @@
   function renderAccount() {
     var main = $("#main");
     main.innerHTML =
-      '<section class="page-hero" style="padding-block:clamp(40px,6vw,72px)"><div class="page-hero__media">' + M.art.scene({ id: "acct", sky: "#3E4548", mid: "#4A3B2E", fore: "#2C3B33" }) + '</div>' +
+      '<section class="page-hero" style="padding-block:clamp(40px,6vw,72px)"><div class="page-hero__media page-hero__media--photo"><img src="assets/img/brand/account-hero.jpg" alt="A walker on a path through open fields"></div>' +
       '<div class="container page-hero__inner"><div class="breadcrumb"><a href="index.html">Home</a> / <span>Account</span></div>' +
       '<h1>Your account</h1><p>Sign in to track orders, save wishlists and set gift reminders for the dates that matter.</p></div></section>' +
       '<section class="section"><div class="container" style="max-width:440px">' +
@@ -1207,7 +1213,7 @@
   function newsletterSection() {
     var n = SITE.newsletter || {};
     var field = n.emailField || "email";
-    return '<section class="section newsletter"><div class="container"><div class="newsletter__inner">' +
+    return '<section class="section newsletter newsletter--photo" style="background-image:linear-gradient(rgba(42,36,30,.86),rgba(42,36,30,.9)),url(assets/img/brand/newsletter-bg.jpg)"><div class="container"><div class="newsletter__inner">' +
       '<p class="eyebrow eyebrow--light">' + esc(n.eyebrow || "Field notes") + '</p><h2>' + esc(n.title || "") + '</h2>' +
       '<p>' + esc(n.blurb || "") + '</p>' +
       '<form class="subscribe" id="newsletter-form">' +

@@ -81,12 +81,16 @@
   },
   "journalPage": {
     "title": "Field Notes",
-    "text": "Trail guides, honest kit tests and the makers behind the shop — the stories that help you choose well."
+    "text": "Trail guides, honest kit tests and the makers behind the shop — the stories that help you choose well.",
+    "heroImage": "assets/img/brand/fieldnotes-hero.jpg",
+    "heroImageAlt": "A drystone wall running across a green fellside"
   },
   "dropsPage": {
     "eyebrow": "How we release",
     "title": "Drops",
-    "text": "We release in small, considered drops — a handful of things worth owning, then they’re gone. Get on the list and we’ll tell you the moment one lands."
+    "text": "We release in small, considered drops — a handful of things worth owning, then they’re gone. Get on the list and we’ll tell you the moment one lands.",
+    "heroImage": "assets/img/brand/drops-hero.jpg",
+    "heroImageAlt": "A dark rocky peak under a heavy sky"
   },
   "product": {
     "giftNoteLead": "A gift?",
@@ -146,7 +150,9 @@
     "curationEyebrow": "Curation, not clutter",
     "curationTitle": "If we wouldn’t use it, it doesn’t go in",
     "curationLede": "We favour British and independent makers wherever the quality allows, from Borders knitwear to Cumbrian bootmakers.",
-    "curationText": "Every product page answers the same four questions: why it’s good, who it’s for, how it fits, and — for the gift buyer — why it makes a great gift. Plain, useful English throughout."
+    "curationText": "Every product page answers the same four questions: why it’s good, who it’s for, how it fits, and — for the gift buyer — why it makes a great gift. Plain, useful English throughout.",
+    "curationImage": "assets/img/brand/about-curation.jpg",
+    "curationImageAlt": "Hands cutting a leather pattern on a workbench"
   },
   "newsletter": {
     "eyebrow": "Field notes",

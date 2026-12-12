@@ -3,6 +3,8 @@
     {
       "id": "six-flasks-blencathra",
       "cat": "Kit Tests",
+      "image": "assets/img/brand/article-flasks.jpg",
+      "imageAlt": "Mountain ridgelines fading into dusk",
       "title": "We tested six flasks on a wet weekend on Blencathra",
       "excerpt": "One kept tea hot for a genuinely absurd length of time. Here's the one that won — and the two that leaked.",
       "read": "6 min",
@@ -13,6 +15,8 @@
     {
       "id": "gifts-for-the-man-who-wants-nothing",
       "cat": "Gift Guides",
+      "image": "assets/img/brand/article-gifts.jpg",
+      "imageAlt": "A stack of folded wool sweaters",
       "title": "For the man who says he doesn't want anything",
       "excerpt": "He does. He always does. A short, honest guide to the presents men pretend not to want and then use every day.",
       "read": "4 min",
@@ -23,6 +27,8 @@
     {
       "id": "waxed-cotton-care",
       "cat": "Field Notes",
+      "image": "assets/img/brand/article-waxed.jpg",
+      "imageAlt": "Working a piece of material by hand",
       "title": "How to re-wax a jacket (and why you should)",
       "excerpt": "A waxed jacket is a fifteen-year jacket if you look after it. It takes twenty minutes, a tin of wax and a warm afternoon.",
       "read": "5 min",
@@ -33,6 +39,8 @@
     {
       "id": "meet-the-maker-cumbria-bootworks",
       "cat": "Maker Stories",
+      "image": "assets/img/brand/article-maker.jpg",
+      "imageAlt": "Inside a leather workshop, bags and caps on the wall",
       "title": "Meet the maker: Cumbria Bootworks",
       "excerpt": "In a workshop outside Kendal, a small team still welts boots by hand — and will resole them for as long as you own them.",
       "read": "7 min",
@@ -43,6 +51,8 @@
     {
       "id": "first-wild-swim",
       "cat": "Adventures",
+      "image": "assets/img/brand/article-swim.jpg",
+      "imageAlt": "Two walkers on a path beside a drystone wall",
       "title": "Your first wild swim, without the drama",
       "excerpt": "You don't need to be brave, or cold-adapted, or anything really. You need a friend, a flask and somewhere shallow to start.",
       "read": "5 min",
@@ -53,6 +63,8 @@
     {
       "id": "more-than-a-shop",
       "cat": "Field Notes",
+      "image": "assets/img/brand/article-community.jpg",
+      "imageAlt": "Friends gathered around a campfire at dusk",
       "title": "More than a shop: the idea behind Bield",
       "excerpt": "Kit, knowledge and good company. A short note on why we're a community as much as a shop — and what that means for you.",
       "read": "3 min",

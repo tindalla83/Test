@@ -159,6 +159,8 @@ collections:
                 options: [Kit Tests, Gift Guides, Field Notes, Maker Stories, Adventures]
               - { name: title, label: Title, widget: string }
               - { name: excerpt, label: Excerpt (shown on cards), widget: text }
+              - { name: image, label: Photo (card + article header; blank = drawn artwork), widget: image, required: false }
+              - { name: imageAlt, label: Photo description (accessibility), widget: string, required: false }
               - { name: read, label: Read time (e.g. "5 min"), widget: string }
               - { name: date, label: Date (e.g. "12 Sep 2026"), widget: string }
               - name: motif
@@ -281,6 +283,8 @@ collections:
             fields:
               - { name: title, label: Heading, widget: string }
               - { name: text, label: Intro text, widget: text }
+              - { name: heroImage, label: Hero — image (leave blank for the drawn scene), widget: image, required: false }
+              - { name: heroImageAlt, label: Hero — image description, widget: string, required: false }
 
           - name: dropsPage
             label: Drops page header
@@ -343,6 +347,8 @@ collections:
               - { name: curationTitle, label: "Curation — heading", widget: string }
               - { name: curationLede, label: "Curation — lead text", widget: text }
               - { name: curationText, label: "Curation — text", widget: text }
+              - { name: curationImage, label: "Curation — image (blank = drawn artwork)", widget: image, required: false }
+              - { name: curationImageAlt, label: "Curation — image description", widget: string, required: false }
 
           - name: newsletter
             label: Newsletter sign-up

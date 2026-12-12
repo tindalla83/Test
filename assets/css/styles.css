@@ -323,8 +323,14 @@ p { margin: 0 0 1em; }
 /* ---------- Journal cards ---------- */
 .journal-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(18px, 3vw, 36px); }
 .article-card__media { aspect-ratio: 3/2; border-radius: var(--radius-lg); overflow: hidden; margin-bottom: 16px; border: 1px solid var(--line); }
-.article-card__media svg { width: 100%; height: 100%; object-fit: cover; transition: transform .5s var(--ease); }
-.article-card:hover .article-card__media svg { transform: scale(1.03); }
+.article-card__media svg, .article-card__media img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s var(--ease); display: block; }
+.article-card:hover .article-card__media svg, .article-card:hover .article-card__media img { transform: scale(1.03); }
+/* article page hero photo + About curation split photo */
+.article-hero-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.split__media--photo { padding: 0; border: 1px solid var(--line); overflow: hidden; }
+.split__media--photo img { width: 100%; height: 100%; min-height: 260px; object-fit: cover; display: block; }
+/* photo backgrounds behind the dark gift band + newsletter band (overlay set inline) */
+.giftband--photo, .newsletter--photo { background-size: cover; background-position: center; }
 .article-card__cat { font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--bracken); }
 .article-card h3 { font-size: 22px; margin: 8px 0 6px; }
 .article-card:hover h3 { color: var(--bracken); }

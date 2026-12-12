@@ -61,8 +61,8 @@
       "name": "The Crate",
       "tagline": "Gifting, sorted",
       "desc": "Curated gift boxes, wrapped, carded and ready to give.",
-      "image": "",
-      "imageAlt": "",
+      "image": "assets/img/collections/the-crate.jpg",
+      "imageAlt": "A chunky knitted wool blanket",
       "scene": {
         "sky": "#232220",
         "mid": "#4C4E4C",
