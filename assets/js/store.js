@@ -51,6 +51,17 @@
       ? '<div class="page-hero__media page-hero__media--photo"><img src="' + esc(hp.heroImage) + '" alt="' + esc(hp.heroImageAlt || "") + '"></div>'
       : '<div class="page-hero__media">' + M.art.scene(scene) + '</div>';
   }
+  // Editorial lifestyle band (image + text split). Renders nothing without an image.
+  function lifestyleBand(o, reverse) {
+    if (!o || !o.image) return "";
+    return '<section class="section" style="background:var(--sand)"><div class="container"><div class="split' + (reverse ? ' split--reverse' : '') + '">' +
+      '<div class="split__media split__media--photo"><img src="' + esc(o.image) + '" alt="' + esc(o.alt || "") + '" loading="lazy"></div>' +
+      '<div>' + (o.eyebrow ? '<p class="eyebrow">' + esc(o.eyebrow) + '</p>' : '') +
+      '<h2>' + esc(o.heading || "") + '</h2>' +
+      (o.text ? '<p class="lede">' + esc(o.text) + '</p>' : '') +
+      (o.ctaLabel ? '<a class="btn btn--ghost" href="' + esc(o.ctaHref || "shop.html") + '">' + esc(o.ctaLabel) + ' ' + I.arrow + '</a>' : '') +
+      '</div></div></div></section>';
+  }
 
   /* ---------------- UI icons ---------------- */
   var I = {
@@ -631,6 +642,8 @@
           }).join("") + '</div></div></section>'
         : "") +
 
+      lifestyleBand(s.editorial, true) +
+
       // COMMUNITY (more than a shop)
       '<section class="section" style="background:var(--sand)"><div class="container"><div class="split">' +
       '<div class="split__media" style="background:var(--oatmeal);display:grid;place-items:center;box-shadow:none;border:1px solid var(--line);padding:12%">' +
@@ -783,6 +796,7 @@
       '<div class="shop-toolbar"><span class="result-count">' + list.length + ' products</span></div>' +
       grid(list) +
       '</div></section>' +
+      lifestyleBand(c.lifestyle, true) +
       // cross-sell to gift finder
       '<section class="section section--tight" style="background:var(--bothy-cream-2)"><div class="container center">' +
       '<p class="eyebrow">Buying for someone?</p><h2 style="font-size:clamp(24px,3.4vw,34px);margin-bottom:12px">Let us pick from ' + esc(c.name) + '</h2>' +
@@ -1114,6 +1128,7 @@
       '<p class="eyebrow eyebrow--light">' + esc(a.heroEyebrow || "") + '</p><h1>' + esc(a.heroTitle || "") + '</h1>' +
       '<p>' + esc(a.heroText || "") + '</p></div></section>' +
       '<section class="section"><div class="container"><div class="prose">' + renderMarkdown(a.intro) + '</div></div></section>' +
+      lifestyleBand(a.editorial, false) +
       '<section class="section" style="background:var(--sand)"><div class="container"><div class="split">' +
       '<div class="split__media" style="background:var(--oatmeal);display:grid;place-items:center;box-shadow:none;border:1px solid var(--line);padding:12%">' +
       '<img src="assets/img/bield-mark.svg" alt="The Bield mark — a sheep bield drawn in plan" style="width:74%;height:auto"></div>' +

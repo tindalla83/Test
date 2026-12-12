@@ -117,7 +117,16 @@
     "journalEyebrow": "Field Notes",
     "journalTitle": "Kit tests, trail guides & maker stories",
     "dropsEyebrow": "How we release",
-    "dropsTitle": "Shop the drops"
+    "dropsTitle": "Shop the drops",
+    "editorial": {
+      "image": "assets/img/brand/lifestyle/home.jpg",
+      "alt": "A man in a long coat in misty woodland",
+      "eyebrow": "Kit, knowledge & good company",
+      "heading": "Good gear is only half of it",
+      "text": "The rest is knowing how to use it — and who to go with. That’s the bit we care about most.",
+      "ctaLabel": "Our story",
+      "ctaHref": "about.html"
+    }
   },
   "journalPage": {
     "title": "Field Notes",
@@ -192,7 +201,14 @@
     "curationLede": "We favour British and independent makers wherever the quality allows, from Borders knitwear to Cumbrian bootmakers.",
     "curationText": "Every product page answers the same four questions: why it’s good, who it’s for, how it fits, and — for the gift buyer — why it makes a great gift. Plain, useful English throughout.",
     "curationImage": "assets/img/brand/about-curation.jpg",
-    "curationImageAlt": "Hands cutting a leather pattern on a workbench"
+    "curationImageAlt": "Hands cutting a leather pattern on a workbench",
+    "editorial": {
+      "image": "assets/img/brand/lifestyle/about.jpg",
+      "alt": "A bearded man standing before a forest",
+      "eyebrow": "Out there",
+      "heading": "Where it all points",
+      "text": "Everything we stock earns its place by getting you out of the door — properly kitted, properly advised, and in good company."
+    }
   },
   "newsletter": {
     "eyebrow": "Field notes",

@@ -126,6 +126,19 @@ collections:
               - { name: desc, label: Description, widget: text }
               - { name: image, label: Photo (optional), widget: image, required: false }
               - { name: imageAlt, label: Photo description (accessibility), widget: string, required: false }
+              - name: lifestyle
+                label: Lifestyle band (image + text, shown below the products)
+                widget: object
+                collapsed: true
+                summary: "{{fields.heading}}"
+                fields:
+                  - { name: image, label: Photo (blank = hide the band), widget: image, required: false }
+                  - { name: alt, label: Photo description, widget: string, required: false }
+                  - { name: eyebrow, label: Kicker, widget: string, required: false }
+                  - { name: heading, label: Heading, widget: string, required: false }
+                  - { name: text, label: Text, widget: text, required: false }
+                  - { name: ctaLabel, label: Button text, widget: string, required: false }
+                  - { name: ctaHref, label: Button link, widget: string, required: false }
               - name: scene
                 label: Fallback artwork colours (used when no photo)
                 widget: object
@@ -281,6 +294,19 @@ collections:
                   - { name: alt, label: Photo description (accessibility), widget: string, required: false }
                   - { name: caption, label: Caption (optional, shown on the image), widget: string, required: false }
                   - { name: href, label: "Links to (e.g. shop.html or collection.html?c=fellside)", widget: string, required: false, default: "shop.html" }
+              - name: editorial
+                label: Editorial band (image + text, below the lookbook)
+                widget: object
+                collapsed: true
+                summary: "{{fields.heading}}"
+                fields:
+                  - { name: image, label: Photo (blank = hide the band), widget: image, required: false }
+                  - { name: alt, label: Photo description, widget: string, required: false }
+                  - { name: eyebrow, label: Kicker, widget: string, required: false }
+                  - { name: heading, label: Heading, widget: string, required: false }
+                  - { name: text, label: Text, widget: text, required: false }
+                  - { name: ctaLabel, label: Button text, widget: string, required: false }
+                  - { name: ctaHref, label: Button link, widget: string, required: false }
               - { name: communityEyebrow, label: "Community band — kicker", widget: string }
               - { name: communityTitle, label: "Community band — heading", widget: string }
               - { name: communityLede, label: "Community band — lead text", widget: text }
@@ -393,6 +419,19 @@ collections:
               - { name: curationText, label: "Curation — text", widget: text }
               - { name: curationImage, label: "Curation — image (blank = drawn artwork)", widget: image, required: false }
               - { name: curationImageAlt, label: "Curation — image description", widget: string, required: false }
+              - name: editorial
+                label: Editorial band (image + text, below the intro)
+                widget: object
+                collapsed: true
+                summary: "{{fields.heading}}"
+                fields:
+                  - { name: image, label: Photo (blank = hide the band), widget: image, required: false }
+                  - { name: alt, label: Photo description, widget: string, required: false }
+                  - { name: eyebrow, label: Kicker, widget: string, required: false }
+                  - { name: heading, label: Heading, widget: string, required: false }
+                  - { name: text, label: Text, widget: text, required: false }
+                  - { name: ctaLabel, label: Button text, widget: string, required: false }
+                  - { name: ctaHref, label: Button link, widget: string, required: false }
 
           - name: newsletter
             label: Newsletter sign-up

@@ -12,6 +12,15 @@
         "mid": "#8D9478",
         "fore": "#2C3B33",
         "accent": "#9A5B2E"
+      },
+      "lifestyle": {
+        "image": "assets/img/brand/lifestyle/graft.jpg",
+        "alt": "A man in a work jacket beside a tree",
+        "eyebrow": "On the tools",
+        "heading": "Built to be worked",
+        "text": "Hard-wearing layers for grafters — chosen to be used, repaired and handed on.",
+        "ctaLabel": "Shop the range",
+        "ctaHref": "shop.html"
       }
     },
     {
@@ -26,6 +35,15 @@
         "mid": "#8D9478",
         "fore": "#2C3B33",
         "accent": "#E8E4DC"
+      },
+      "lifestyle": {
+        "image": "assets/img/brand/lifestyle/fellside.jpg",
+        "alt": "A man in a plaid shirt with fells behind",
+        "eyebrow": "On the fell",
+        "heading": "Dressed for the weather",
+        "text": "Wind, wool and waterproofs for the days the forecast gets interesting.",
+        "ctaLabel": "Shop the range",
+        "ctaHref": "shop.html"
       }
     },
     {
@@ -40,6 +58,15 @@
         "mid": "#4A3B2E",
         "fore": "#2C3B33",
         "accent": "#9A5B2E"
+      },
+      "lifestyle": {
+        "image": "assets/img/brand/lifestyle/sunday-best.jpg",
+        "alt": "A man in a tailored jacket in woodland",
+        "eyebrow": "Off duty, still sharp",
+        "heading": "Tailored, not stuffy",
+        "text": "The jacket that works for a wedding, a wake and a good long lunch.",
+        "ctaLabel": "Shop the range",
+        "ctaHref": "shop.html"
       }
     },
     {
@@ -54,6 +81,15 @@
         "mid": "#686A66",
         "fore": "#191815",
         "accent": "#B09A6B"
+      },
+      "lifestyle": {
+        "image": "assets/img/brand/lifestyle/off-shift.jpg",
+        "alt": "A man in a casual coat by an autumn tree",
+        "eyebrow": "Clocked off",
+        "heading": "The weekend uniform",
+        "text": "Easy layers for slow mornings, long walks and the pub after.",
+        "ctaLabel": "Shop the range",
+        "ctaHref": "shop.html"
       }
     },
     {
