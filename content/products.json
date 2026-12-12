@@ -12,16 +12,7 @@
         "new"
       ],
       "icon": "jacket",
-      "colors": [
-        {
-          "name": "Fell Green",
-          "hex": "#2F3E34"
-        },
-        {
-          "name": "Ecru",
-          "hex": "#EDE6D6"
-        }
-      ],
+      "colorNames": [],
       "sizes": [
         "S",
         "M",
@@ -32,7 +23,17 @@
       "why": "Our own chore jacket in 300g Brisbane Moss canvas, sewn in Blackburn.",
       "whoFor": "",
       "sizing": "",
-      "giftBecause": ""
+      "giftBecause": "",
+      "colors": [
+        {
+          "hex": "#2F3E34",
+          "name": "Fell Green"
+        },
+        {
+          "hex": "#EDE6D6",
+          "name": "Ecru"
+        }
+      ]
     },
     {
       "name": "Waxed field jacket",
@@ -46,16 +47,7 @@
         "bestseller"
       ],
       "icon": "jacket",
-      "colors": [
-        {
-          "name": "Fell Green",
-          "hex": "#2F3E34"
-        },
-        {
-          "name": "Peat",
-          "hex": "#4B3B2E"
-        }
-      ],
+      "colorNames": [],
       "sizes": [
         "S",
         "M",
@@ -66,7 +58,17 @@
       "why": "The jacket every northern man wants — our own, in Halley Stevensons waxed cotton.",
       "whoFor": "",
       "sizing": "",
-      "giftBecause": ""
+      "giftBecause": "",
+      "colors": [
+        {
+          "hex": "#2F3E34",
+          "name": "Fell Green"
+        },
+        {
+          "hex": "#4B3B2E",
+          "name": "Peat"
+        }
+      ]
     },
     {
       "name": "Oak bark Dartmoor belt",
@@ -80,16 +82,7 @@
         "most-gifted"
       ],
       "icon": "belt",
-      "colors": [
-        {
-          "name": "Bark",
-          "hex": "#8D8D8D"
-        },
-        {
-          "name": "Peat",
-          "hex": "#4B3B2E"
-        }
-      ],
+      "colorNames": [],
       "sizes": [
         "Xsmall 28-34\" (70-85cm)",
         "Small 30-36\" (75-90cm)",
@@ -104,7 +97,17 @@
       "why": "Oak-bark leather, made in Devon, with a repair promise. Buy it once.\n\nThe hides are known as “full-grain” which means that the skin surface is as it came off the cow, just without the hair. The surface of the skin has not been buffed. This leaves all the character that were naturally on the cow’s skin; scars, blemishes etc. As a result, each product is unique to the owner. No two the same",
       "whoFor": "The Grafter",
       "sizing": "Made in 5 sizes XSmall, Small, Medium, Large and XLarge. There are 7 holes 1\" apart with the centre holes at: X Small 31\" Small 33\" Medium 36\" and Large 39\". The 7 holes cover 3\" in each direction eg: X Small 28-34\", Small 30-36\", Medium 33-39\", Large 36-42\".",
-      "giftBecause": "Oak Bark Tanned Full Grain leather cut from the hide in one piece 5 mm thick. Combine this with a harness buckle in solid brass or nickel plated solid brass and you will get a belt thats made to last.\n\n5mm oak bark tanned leather\nSand-cast buckles made in a West Midlands foundry \nHand peened copper rivets\nBelt width 1.5”"
+      "giftBecause": "Oak Bark Tanned Full Grain leather cut from the hide in one piece 5 mm thick. Combine this with a harness buckle in solid brass or nickel plated solid brass and you will get a belt thats made to last.\n\n5mm oak bark tanned leather\nSand-cast buckles made in a West Midlands foundry \nHand peened copper rivets\nBelt width 1.5”",
+      "colors": [
+        {
+          "hex": "#8D8D8D",
+          "name": "Bark"
+        },
+        {
+          "hex": "#4B3B2E",
+          "name": "Peat"
+        }
+      ]
     },
     {
       "name": "British wool flat cap",
@@ -116,16 +119,7 @@
       "oldPrice": null,
       "badges": [],
       "icon": "cap",
-      "colors": [
-        {
-          "name": "Charcoal",
-          "hex": "#33363A"
-        },
-        {
-          "name": "Moss",
-          "hex": "#5A6B4B"
-        }
-      ],
+      "colorNames": [],
       "sizes": [
         "S",
         "M",
@@ -135,7 +129,17 @@
       "why": "British wool, woven and made in England by a Manchester hatmaker since 1903.",
       "whoFor": "",
       "sizing": "",
-      "giftBecause": ""
+      "giftBecause": "",
+      "colors": [
+        {
+          "hex": "#33363A",
+          "name": "Charcoal"
+        },
+        {
+          "hex": "#5A6B4B",
+          "name": "Moss"
+        }
+      ]
     },
     {
       "name": "Tooled traditional clogs",
@@ -147,12 +151,7 @@
       "oldPrice": null,
       "badges": [],
       "icon": "boot",
-      "colors": [
-        {
-          "name": "Tan",
-          "hex": "#B98A5E"
-        }
-      ],
+      "colorNames": [],
       "sizes": [
         "7",
         "8",
@@ -163,7 +162,13 @@
       "why": "Hand-made clogs from a West Yorkshire family firm — the most northern thing on your feet.",
       "whoFor": "",
       "sizing": "",
-      "giftBecause": ""
+      "giftBecause": "",
+      "colors": [
+        {
+          "hex": "#B98A5E",
+          "name": "Tan"
+        }
+      ]
     },
     {
       "name": "Canvas & leather field bag",
@@ -177,22 +182,23 @@
         "bestseller"
       ],
       "icon": "holdall",
-      "colors": [
-        {
-          "name": "Fell Green",
-          "hex": "#2F3E34"
-        },
-        {
-          "name": "Tan",
-          "hex": "#B98A5E"
-        }
-      ],
+      "colorNames": [],
       "sizes": [],
       "images": [],
       "why": "Hand-made in Carlisle, ten minutes from where Bield began.",
       "whoFor": "",
       "sizing": "",
-      "giftBecause": ""
+      "giftBecause": "",
+      "colors": [
+        {
+          "hex": "#2F3E34",
+          "name": "Fell Green"
+        },
+        {
+          "hex": "#B98A5E",
+          "name": "Tan"
+        }
+      ]
     },
     {
       "name": "Sheffield Barlow pocket knife",
@@ -204,18 +210,19 @@
       "oldPrice": null,
       "badges": [],
       "icon": "knife",
-      "colors": [
-        {
-          "name": "Tan",
-          "hex": "#B98A5E"
-        }
-      ],
+      "colorNames": [],
       "sizes": [],
       "images": [],
       "why": "Steel City heritage: a classic Barlow pocket knife from Sheffield.",
       "whoFor": "",
       "sizing": "",
-      "giftBecause": ""
+      "giftBecause": "",
+      "colors": [
+        {
+          "hex": "#B98A5E",
+          "name": "Tan"
+        }
+      ]
     },
     {
       "name": "Braemar Hybrid Ventile smock",
@@ -227,16 +234,7 @@
       "oldPrice": null,
       "badges": [],
       "icon": "waterproof",
-      "colors": [
-        {
-          "name": "Moss",
-          "hex": "#5A6B4B"
-        },
-        {
-          "name": "Slate",
-          "hex": "#4A5157"
-        }
-      ],
+      "colorNames": [],
       "sizes": [
         "S",
         "M",
@@ -247,7 +245,17 @@
       "why": "A Scottish-made Ventile smock — breathable, tough, built for the worst of it.",
       "whoFor": "",
       "sizing": "",
-      "giftBecause": ""
+      "giftBecause": "",
+      "colors": [
+        {
+          "hex": "#5A6B4B",
+          "name": "Moss"
+        },
+        {
+          "hex": "#4A5157",
+          "name": "Slate"
+        }
+      ]
     },
     {
       "name": "Keld walking boot",
@@ -261,16 +269,7 @@
         "bestseller"
       ],
       "icon": "boot",
-      "colors": [
-        {
-          "name": "Peat",
-          "hex": "#4B3B2E"
-        },
-        {
-          "name": "Charcoal",
-          "hex": "#33363A"
-        }
-      ],
+      "colorNames": [],
       "sizes": [
         "7",
         "8",
@@ -283,7 +282,17 @@
       "why": "Yorkshire-made walking boots you can resole for a lifetime of hills.",
       "whoFor": "",
       "sizing": "",
-      "giftBecause": ""
+      "giftBecause": "",
+      "colors": [
+        {
+          "hex": "#4B3B2E",
+          "name": "Peat"
+        },
+        {
+          "hex": "#33363A",
+          "name": "Charcoal"
+        }
+      ]
     },
     {
       "name": "Mohair trekking socks",
@@ -295,20 +304,7 @@
       "oldPrice": null,
       "badges": [],
       "icon": "socks",
-      "colors": [
-        {
-          "name": "Moss",
-          "hex": "#5A6B4B"
-        },
-        {
-          "name": "Oat",
-          "hex": "#D8CBB0"
-        },
-        {
-          "name": "Charcoal",
-          "hex": "#33363A"
-        }
-      ],
+      "colorNames": [],
       "sizes": [
         "S/M",
         "L/XL"
@@ -317,7 +313,21 @@
       "why": "Warm mohair socks that wick, cushion and keep going.",
       "whoFor": "",
       "sizing": "",
-      "giftBecause": ""
+      "giftBecause": "",
+      "colors": [
+        {
+          "hex": "#5A6B4B",
+          "name": "Moss"
+        },
+        {
+          "hex": "#D8CBB0",
+          "name": "Oat"
+        },
+        {
+          "hex": "#33363A",
+          "name": "Charcoal"
+        }
+      ]
     },
     {
       "name": "Ford quarter-zip merino",
@@ -329,16 +339,7 @@
       "oldPrice": null,
       "badges": [],
       "icon": "jumper",
-      "colors": [
-        {
-          "name": "Slate",
-          "hex": "#4A5157"
-        },
-        {
-          "name": "Moss",
-          "hex": "#5A6B4B"
-        }
-      ],
+      "colorNames": [],
       "sizes": [
         "S",
         "M",
@@ -349,7 +350,17 @@
       "why": "A fine merino quarter-zip, knitted in England.",
       "whoFor": "",
       "sizing": "",
-      "giftBecause": ""
+      "giftBecause": "",
+      "colors": [
+        {
+          "hex": "#4A5157",
+          "name": "Slate"
+        },
+        {
+          "hex": "#5A6B4B",
+          "name": "Moss"
+        }
+      ]
     },
     {
       "name": "Bield fell beanie",
@@ -363,26 +374,27 @@
         "new"
       ],
       "icon": "beanie",
-      "colors": [
-        {
-          "name": "Moss",
-          "hex": "#5A6B4B"
-        },
-        {
-          "name": "Charcoal",
-          "hex": "#33363A"
-        },
-        {
-          "name": "Rust",
-          "hex": "#9C4A2E"
-        }
-      ],
+      "colorNames": [],
       "sizes": [],
       "images": [],
       "why": "Our own British-wool beanie for cold starts.",
       "whoFor": "",
       "sizing": "",
-      "giftBecause": ""
+      "giftBecause": "",
+      "colors": [
+        {
+          "hex": "#5A6B4B",
+          "name": "Moss"
+        },
+        {
+          "hex": "#33363A",
+          "name": "Charcoal"
+        },
+        {
+          "hex": "#9C4A2E",
+          "name": "Rust"
+        }
+      ]
     },
     {
       "name": "Kendal Mint Cake pocket tin",
@@ -394,13 +406,14 @@
       "oldPrice": null,
       "badges": [],
       "icon": "crate",
-      "colors": [],
+      "colorNames": [],
       "sizes": [],
       "images": [],
       "why": "The original Lakeland energy hit, in a pocket tin.",
       "whoFor": "",
       "sizing": "",
-      "giftBecause": ""
+      "giftBecause": "",
+      "colors": []
     },
     {
       "name": "Makers Stitch cable crew",
@@ -412,20 +425,7 @@
       "oldPrice": null,
       "badges": [],
       "icon": "jumper",
-      "colors": [
-        {
-          "name": "Oat",
-          "hex": "#D8CBB0"
-        },
-        {
-          "name": "Bilberry",
-          "hex": "#4B3A5A"
-        },
-        {
-          "name": "Moss",
-          "hex": "#5A6B4B"
-        }
-      ],
+      "colorNames": [],
       "sizes": [
         "S",
         "M",
@@ -436,7 +436,21 @@
       "why": "A proper cable crew, knitted in England.",
       "whoFor": "",
       "sizing": "",
-      "giftBecause": ""
+      "giftBecause": "",
+      "colors": [
+        {
+          "hex": "#D8CBB0",
+          "name": "Oat"
+        },
+        {
+          "hex": "#4B3A5A",
+          "name": "Bilberry"
+        },
+        {
+          "hex": "#5A6B4B",
+          "name": "Moss"
+        }
+      ]
     },
     {
       "name": "Mountain zip-neck jumper",
@@ -448,16 +462,7 @@
       "oldPrice": null,
       "badges": [],
       "icon": "jumper",
-      "colors": [
-        {
-          "name": "Slate",
-          "hex": "#4A5157"
-        },
-        {
-          "name": "Moss",
-          "hex": "#5A6B4B"
-        }
-      ],
+      "colorNames": [],
       "sizes": [
         "S",
         "M",
@@ -468,7 +473,17 @@
       "why": "A warm zip-neck for town and tops alike, made in England.",
       "whoFor": "",
       "sizing": "",
-      "giftBecause": ""
+      "giftBecause": "",
+      "colors": [
+        {
+          "hex": "#4A5157",
+          "name": "Slate"
+        },
+        {
+          "hex": "#5A6B4B",
+          "name": "Moss"
+        }
+      ]
     },
     {
       "name": "Fred brogue boot",
@@ -482,16 +497,7 @@
         "most-gifted"
       ],
       "icon": "boot",
-      "colors": [
-        {
-          "name": "Tan",
-          "hex": "#B98A5E"
-        },
-        {
-          "name": "Charcoal",
-          "hex": "#33363A"
-        }
-      ],
+      "colorNames": [],
       "sizes": [
         "7",
         "8",
@@ -504,7 +510,17 @@
       "why": "Goodyear-welted brogue boots from Grenson — resoleable and handsome.",
       "whoFor": "",
       "sizing": "",
-      "giftBecause": ""
+      "giftBecause": "",
+      "colors": [
+        {
+          "hex": "#B98A5E",
+          "name": "Tan"
+        },
+        {
+          "hex": "#33363A",
+          "name": "Charcoal"
+        }
+      ]
     },
     {
       "name": "Longden lambswool flat cap",
@@ -516,16 +532,7 @@
       "oldPrice": null,
       "badges": [],
       "icon": "cap",
-      "colors": [
-        {
-          "name": "Charcoal",
-          "hex": "#33363A"
-        },
-        {
-          "name": "Bilberry",
-          "hex": "#4B3A5A"
-        }
-      ],
+      "colorNames": [],
       "sizes": [
         "S",
         "M",
@@ -535,7 +542,17 @@
       "why": "A smarter lambswool cap from England's oldest hatmaker.",
       "whoFor": "",
       "sizing": "",
-      "giftBecause": ""
+      "giftBecause": "",
+      "colors": [
+        {
+          "hex": "#33363A",
+          "name": "Charcoal"
+        },
+        {
+          "hex": "#4B3A5A",
+          "name": "Bilberry"
+        }
+      ]
     },
     {
       "name": "Oak bark Devon belt, made to measure",
@@ -547,22 +564,23 @@
       "oldPrice": null,
       "badges": [],
       "icon": "belt",
-      "colors": [
-        {
-          "name": "Tan",
-          "hex": "#B98A5E"
-        },
-        {
-          "name": "Peat",
-          "hex": "#4B3B2E"
-        }
-      ],
+      "colorNames": [],
       "sizes": [],
       "images": [],
       "why": "Oak-bark leather, cut to your waist and made in Devon.",
       "whoFor": "",
       "sizing": "",
-      "giftBecause": ""
+      "giftBecause": "",
+      "colors": [
+        {
+          "hex": "#B98A5E",
+          "name": "Tan"
+        },
+        {
+          "hex": "#4B3B2E",
+          "name": "Peat"
+        }
+      ]
     },
     {
       "name": "Herringbone wool throw",
@@ -574,26 +592,27 @@
       "oldPrice": null,
       "badges": [],
       "icon": "blanket",
-      "colors": [
-        {
-          "name": "Moss",
-          "hex": "#5A6B4B"
-        },
-        {
-          "name": "Slate",
-          "hex": "#4A5157"
-        },
-        {
-          "name": "Rust",
-          "hex": "#9C4A2E"
-        }
-      ],
+      "colorNames": [],
       "sizes": [],
       "images": [],
       "why": "A herringbone wool throw, woven in Yorkshire by Abraham Moon.",
       "whoFor": "",
       "sizing": "",
-      "giftBecause": ""
+      "giftBecause": "",
+      "colors": [
+        {
+          "hex": "#5A6B4B",
+          "name": "Moss"
+        },
+        {
+          "hex": "#4A5157",
+          "name": "Slate"
+        },
+        {
+          "hex": "#9C4A2E",
+          "name": "Rust"
+        }
+      ]
     },
     {
       "name": "Carvetii coffee, 250g",
@@ -607,13 +626,14 @@
         "new"
       ],
       "icon": "coffee",
-      "colors": [],
+      "colorNames": [],
       "sizes": [],
       "images": [],
       "why": "Cumbrian-roasted coffee for the home brew.",
       "whoFor": "",
       "sizing": "",
-      "giftBecause": ""
+      "giftBecause": "",
+      "colors": []
     },
     {
       "name": "Herdy Marra mug",
@@ -625,22 +645,23 @@
       "oldPrice": null,
       "badges": [],
       "icon": "mug",
-      "colors": [
-        {
-          "name": "Fell Green",
-          "hex": "#2F3E34"
-        },
-        {
-          "name": "Storm Blue",
-          "hex": "#3E5568"
-        }
-      ],
+      "colorNames": [],
       "sizes": [],
       "images": [],
       "why": "A cheerful Lakeland mug that holds a proper brew.",
       "whoFor": "",
       "sizing": "",
-      "giftBecause": ""
+      "giftBecause": "",
+      "colors": [
+        {
+          "hex": "#2F3E34",
+          "name": "Fell Green"
+        },
+        {
+          "hex": "#3E5568",
+          "name": "Storm Blue"
+        }
+      ]
     },
     {
       "name": "Be The Maker belt kit",
@@ -652,18 +673,19 @@
       "oldPrice": null,
       "badges": [],
       "icon": "belt",
-      "colors": [
-        {
-          "name": "Tan",
-          "hex": "#B98A5E"
-        }
-      ],
+      "colorNames": [],
       "sizes": [],
       "images": [],
       "why": "Make your own oak-bark belt — a kit from Tanner Bates.",
       "whoFor": "",
       "sizing": "",
-      "giftBecause": ""
+      "giftBecause": "",
+      "colors": [
+        {
+          "hex": "#B98A5E",
+          "name": "Tan"
+        }
+      ]
     },
     {
       "name": "Bield loopback sweatshirt",
@@ -675,20 +697,7 @@
       "oldPrice": null,
       "badges": [],
       "icon": "jumper",
-      "colors": [
-        {
-          "name": "Moss",
-          "hex": "#5A6B4B"
-        },
-        {
-          "name": "Charcoal",
-          "hex": "#33363A"
-        },
-        {
-          "name": "Ecru",
-          "hex": "#EDE6D6"
-        }
-      ],
+      "colorNames": [],
       "sizes": [
         "S",
         "M",
@@ -699,7 +708,21 @@
       "why": "Our own loopback sweatshirt — the easy Sunday layer.",
       "whoFor": "",
       "sizing": "",
-      "giftBecause": ""
+      "giftBecause": "",
+      "colors": [
+        {
+          "hex": "#5A6B4B",
+          "name": "Moss"
+        },
+        {
+          "hex": "#33363A",
+          "name": "Charcoal"
+        },
+        {
+          "hex": "#EDE6D6",
+          "name": "Ecru"
+        }
+      ]
     },
     {
       "name": "The Brew",
@@ -713,18 +736,19 @@
         "gift"
       ],
       "icon": "crate",
-      "colors": [
-        {
-          "name": "Fell Green",
-          "hex": "#2F3E34"
-        }
-      ],
+      "colorNames": [],
       "sizes": [],
       "images": [],
       "why": "The stocking-filler box: Carvetii coffee, a Herdy mug and Kendal Mint Cake — all Cumbrian.",
       "whoFor": "",
       "sizing": "",
-      "giftBecause": ""
+      "giftBecause": "",
+      "colors": [
+        {
+          "hex": "#2F3E34",
+          "name": "Fell Green"
+        }
+      ]
     },
     {
       "name": "The Fell Day",
@@ -738,18 +762,19 @@
         "gift"
       ],
       "icon": "crate",
-      "colors": [
-        {
-          "name": "Fell Green",
-          "hex": "#2F3E34"
-        }
-      ],
+      "colorNames": [],
       "sizes": [],
       "images": [],
       "why": "Everything for a cold walk except the weather: mohair socks, a Bield beanie and mint cake.",
       "whoFor": "",
       "sizing": "",
-      "giftBecause": ""
+      "giftBecause": "",
+      "colors": [
+        {
+          "hex": "#2F3E34",
+          "name": "Fell Green"
+        }
+      ]
     },
     {
       "name": "The Keeper",
@@ -763,18 +788,19 @@
         "gift"
       ],
       "icon": "crate",
-      "colors": [
-        {
-          "name": "Fell Green",
-          "hex": "#2F3E34"
-        }
-      ],
+      "colorNames": [],
       "sizes": [],
       "images": [],
       "why": "Father's Day, sorted: an oak-bark belt for life, a wool cap and proper socks.",
       "whoFor": "",
       "sizing": "",
-      "giftBecause": ""
+      "giftBecause": "",
+      "colors": [
+        {
+          "hex": "#2F3E34",
+          "name": "Fell Green"
+        }
+      ]
     },
     {
       "name": "Off Shift Sunday",
@@ -788,18 +814,19 @@
         "gift"
       ],
       "icon": "crate",
-      "colors": [
-        {
-          "name": "Fell Green",
-          "hex": "#2F3E34"
-        }
-      ],
+      "colorNames": [],
       "sizes": [],
       "images": [],
       "why": "For the sofa after the fell: a wool throw, Carvetii coffee and a Herdy mug.",
       "whoFor": "",
       "sizing": "",
-      "giftBecause": ""
+      "giftBecause": "",
+      "colors": [
+        {
+          "hex": "#2F3E34",
+          "name": "Fell Green"
+        }
+      ]
     }
   ]
 }
