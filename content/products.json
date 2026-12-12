@@ -84,11 +84,11 @@
       "icon": "belt",
       "colors": [
         {
-          "name": "Bark",
+          "name": "Brown",
           "hex": "#a1581b"
         },
         {
-          "name": "Peat",
+          "name": "Black",
           "hex": "#090702"
         }
       ],
