@@ -209,7 +209,16 @@
     o.reviews = o.reviews || (8 + ((pid * 7) % 90));
     o.badges = o.badges || [];
     o.sizes = o.sizes || ["One size"];
-    o.colors = (o.colorNames || ["Fell Green"]).map(colour);
+    // Swatch colours: prefer an explicit [{name, hex}] list (each hex editable in
+    // /admin); fall back to legacy colorNames strings with a guessed hex.
+    var raw = (o.colors && o.colors.length) ? o.colors : (o.colorNames || ["Fell Green"]);
+    o.colors = raw.map(function (c) {
+      if (typeof c === "string") return colour(c);
+      var name = c.name || c.colour || "";
+      var hex = c.hex && String(c.hex).trim();
+      return { name: name, hex: hex || COLOURS[name] || "#8D8D8D" };
+    });
+    o.colorNames = o.colors.map(function (c) { return c.name; });
     return o;
   }
 

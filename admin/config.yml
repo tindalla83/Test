@@ -81,11 +81,15 @@ collections:
                 label: Icon (used when there is no photo)
                 widget: select
                 options: [jacket, waterproof, fleece, jumper, overshirt, trousers, tee, boot, socks, gloves, cap, beanie, robe, backpack, holdall, wallet, watch, sunglasses, key, flask, torch, multitool, knife, mug, tankard, whisky, coffee, candle, board, blanket, grooming, razor, brush, notebook, pen, bbq, games, crate]
-              - name: colorNames
+              - name: colors
                 label: Colours
                 widget: list
-                field: { name: colour, label: Colour, widget: string }
                 required: false
+                label_singular: Colour
+                summary: "{{fields.name}}"
+                fields:
+                  - { name: name, label: Name (shown to customer), widget: string }
+                  - { name: hex, label: Swatch colour, widget: color, enableAlpha: false, default: "#8D8D8D" }
               - name: sizes
                 label: Sizes
                 widget: list

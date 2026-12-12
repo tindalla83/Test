@@ -12,9 +12,15 @@
         "new"
       ],
       "icon": "jacket",
-      "colorNames": [
-        "Fell Green",
-        "Ecru"
+      "colors": [
+        {
+          "name": "Fell Green",
+          "hex": "#2F3E34"
+        },
+        {
+          "name": "Ecru",
+          "hex": "#EDE6D6"
+        }
       ],
       "sizes": [
         "S",
@@ -40,9 +46,15 @@
         "bestseller"
       ],
       "icon": "jacket",
-      "colorNames": [
-        "Fell Green",
-        "Peat"
+      "colors": [
+        {
+          "name": "Fell Green",
+          "hex": "#2F3E34"
+        },
+        {
+          "name": "Peat",
+          "hex": "#4B3B2E"
+        }
       ],
       "sizes": [
         "S",
@@ -68,9 +80,15 @@
         "most-gifted"
       ],
       "icon": "belt",
-      "colorNames": [
-        "Bark",
-        "Peat"
+      "colors": [
+        {
+          "name": "Bark",
+          "hex": "#8D8D8D"
+        },
+        {
+          "name": "Peat",
+          "hex": "#4B3B2E"
+        }
       ],
       "sizes": [
         "Xsmall 28-34\" (70-85cm)",
@@ -98,9 +116,15 @@
       "oldPrice": null,
       "badges": [],
       "icon": "cap",
-      "colorNames": [
-        "Charcoal",
-        "Moss"
+      "colors": [
+        {
+          "name": "Charcoal",
+          "hex": "#33363A"
+        },
+        {
+          "name": "Moss",
+          "hex": "#5A6B4B"
+        }
       ],
       "sizes": [
         "S",
@@ -123,8 +147,11 @@
       "oldPrice": null,
       "badges": [],
       "icon": "boot",
-      "colorNames": [
-        "Tan"
+      "colors": [
+        {
+          "name": "Tan",
+          "hex": "#B98A5E"
+        }
       ],
       "sizes": [
         "7",
@@ -150,9 +177,15 @@
         "bestseller"
       ],
       "icon": "holdall",
-      "colorNames": [
-        "Fell Green",
-        "Tan"
+      "colors": [
+        {
+          "name": "Fell Green",
+          "hex": "#2F3E34"
+        },
+        {
+          "name": "Tan",
+          "hex": "#B98A5E"
+        }
       ],
       "sizes": [],
       "images": [],
@@ -171,8 +204,11 @@
       "oldPrice": null,
       "badges": [],
       "icon": "knife",
-      "colorNames": [
-        "Tan"
+      "colors": [
+        {
+          "name": "Tan",
+          "hex": "#B98A5E"
+        }
       ],
       "sizes": [],
       "images": [],
@@ -191,9 +227,15 @@
       "oldPrice": null,
       "badges": [],
       "icon": "waterproof",
-      "colorNames": [
-        "Moss",
-        "Slate"
+      "colors": [
+        {
+          "name": "Moss",
+          "hex": "#5A6B4B"
+        },
+        {
+          "name": "Slate",
+          "hex": "#4A5157"
+        }
       ],
       "sizes": [
         "S",
@@ -219,9 +261,15 @@
         "bestseller"
       ],
       "icon": "boot",
-      "colorNames": [
-        "Peat",
-        "Charcoal"
+      "colors": [
+        {
+          "name": "Peat",
+          "hex": "#4B3B2E"
+        },
+        {
+          "name": "Charcoal",
+          "hex": "#33363A"
+        }
       ],
       "sizes": [
         "7",
@@ -247,10 +295,19 @@
       "oldPrice": null,
       "badges": [],
       "icon": "socks",
-      "colorNames": [
-        "Moss",
-        "Oat",
-        "Charcoal"
+      "colors": [
+        {
+          "name": "Moss",
+          "hex": "#5A6B4B"
+        },
+        {
+          "name": "Oat",
+          "hex": "#D8CBB0"
+        },
+        {
+          "name": "Charcoal",
+          "hex": "#33363A"
+        }
       ],
       "sizes": [
         "S/M",
@@ -272,9 +329,15 @@
       "oldPrice": null,
       "badges": [],
       "icon": "jumper",
-      "colorNames": [
-        "Slate",
-        "Moss"
+      "colors": [
+        {
+          "name": "Slate",
+          "hex": "#4A5157"
+        },
+        {
+          "name": "Moss",
+          "hex": "#5A6B4B"
+        }
       ],
       "sizes": [
         "S",
@@ -300,10 +363,19 @@
         "new"
       ],
       "icon": "beanie",
-      "colorNames": [
-        "Moss",
-        "Charcoal",
-        "Rust"
+      "colors": [
+        {
+          "name": "Moss",
+          "hex": "#5A6B4B"
+        },
+        {
+          "name": "Charcoal",
+          "hex": "#33363A"
+        },
+        {
+          "name": "Rust",
+          "hex": "#9C4A2E"
+        }
       ],
       "sizes": [],
       "images": [],
@@ -322,7 +394,7 @@
       "oldPrice": null,
       "badges": [],
       "icon": "crate",
-      "colorNames": [],
+      "colors": [],
       "sizes": [],
       "images": [],
       "why": "The original Lakeland energy hit, in a pocket tin.",
@@ -340,10 +412,19 @@
       "oldPrice": null,
       "badges": [],
       "icon": "jumper",
-      "colorNames": [
-        "Oat",
-        "Bilberry",
-        "Moss"
+      "colors": [
+        {
+          "name": "Oat",
+          "hex": "#D8CBB0"
+        },
+        {
+          "name": "Bilberry",
+          "hex": "#4B3A5A"
+        },
+        {
+          "name": "Moss",
+          "hex": "#5A6B4B"
+        }
       ],
       "sizes": [
         "S",
@@ -367,9 +448,15 @@
       "oldPrice": null,
       "badges": [],
       "icon": "jumper",
-      "colorNames": [
-        "Slate",
-        "Moss"
+      "colors": [
+        {
+          "name": "Slate",
+          "hex": "#4A5157"
+        },
+        {
+          "name": "Moss",
+          "hex": "#5A6B4B"
+        }
       ],
       "sizes": [
         "S",
@@ -395,9 +482,15 @@
         "most-gifted"
       ],
       "icon": "boot",
-      "colorNames": [
-        "Tan",
-        "Charcoal"
+      "colors": [
+        {
+          "name": "Tan",
+          "hex": "#B98A5E"
+        },
+        {
+          "name": "Charcoal",
+          "hex": "#33363A"
+        }
       ],
       "sizes": [
         "7",
@@ -423,9 +516,15 @@
       "oldPrice": null,
       "badges": [],
       "icon": "cap",
-      "colorNames": [
-        "Charcoal",
-        "Bilberry"
+      "colors": [
+        {
+          "name": "Charcoal",
+          "hex": "#33363A"
+        },
+        {
+          "name": "Bilberry",
+          "hex": "#4B3A5A"
+        }
       ],
       "sizes": [
         "S",
@@ -448,9 +547,15 @@
       "oldPrice": null,
       "badges": [],
       "icon": "belt",
-      "colorNames": [
-        "Tan",
-        "Peat"
+      "colors": [
+        {
+          "name": "Tan",
+          "hex": "#B98A5E"
+        },
+        {
+          "name": "Peat",
+          "hex": "#4B3B2E"
+        }
       ],
       "sizes": [],
       "images": [],
@@ -469,10 +574,19 @@
       "oldPrice": null,
       "badges": [],
       "icon": "blanket",
-      "colorNames": [
-        "Moss",
-        "Slate",
-        "Rust"
+      "colors": [
+        {
+          "name": "Moss",
+          "hex": "#5A6B4B"
+        },
+        {
+          "name": "Slate",
+          "hex": "#4A5157"
+        },
+        {
+          "name": "Rust",
+          "hex": "#9C4A2E"
+        }
       ],
       "sizes": [],
       "images": [],
@@ -493,7 +607,7 @@
         "new"
       ],
       "icon": "coffee",
-      "colorNames": [],
+      "colors": [],
       "sizes": [],
       "images": [],
       "why": "Cumbrian-roasted coffee for the home brew.",
@@ -511,9 +625,15 @@
       "oldPrice": null,
       "badges": [],
       "icon": "mug",
-      "colorNames": [
-        "Fell Green",
-        "Storm Blue"
+      "colors": [
+        {
+          "name": "Fell Green",
+          "hex": "#2F3E34"
+        },
+        {
+          "name": "Storm Blue",
+          "hex": "#3E5568"
+        }
       ],
       "sizes": [],
       "images": [],
@@ -532,8 +652,11 @@
       "oldPrice": null,
       "badges": [],
       "icon": "belt",
-      "colorNames": [
-        "Tan"
+      "colors": [
+        {
+          "name": "Tan",
+          "hex": "#B98A5E"
+        }
       ],
       "sizes": [],
       "images": [],
@@ -552,10 +675,19 @@
       "oldPrice": null,
       "badges": [],
       "icon": "jumper",
-      "colorNames": [
-        "Moss",
-        "Charcoal",
-        "Ecru"
+      "colors": [
+        {
+          "name": "Moss",
+          "hex": "#5A6B4B"
+        },
+        {
+          "name": "Charcoal",
+          "hex": "#33363A"
+        },
+        {
+          "name": "Ecru",
+          "hex": "#EDE6D6"
+        }
       ],
       "sizes": [
         "S",
@@ -581,8 +713,11 @@
         "gift"
       ],
       "icon": "crate",
-      "colorNames": [
-        "Fell Green"
+      "colors": [
+        {
+          "name": "Fell Green",
+          "hex": "#2F3E34"
+        }
       ],
       "sizes": [],
       "images": [],
@@ -603,8 +738,11 @@
         "gift"
       ],
       "icon": "crate",
-      "colorNames": [
-        "Fell Green"
+      "colors": [
+        {
+          "name": "Fell Green",
+          "hex": "#2F3E34"
+        }
       ],
       "sizes": [],
       "images": [],
@@ -625,8 +763,11 @@
         "gift"
       ],
       "icon": "crate",
-      "colorNames": [
-        "Fell Green"
+      "colors": [
+        {
+          "name": "Fell Green",
+          "hex": "#2F3E34"
+        }
       ],
       "sizes": [],
       "images": [],
@@ -647,8 +788,11 @@
         "gift"
       ],
       "icon": "crate",
-      "colorNames": [
-        "Fell Green"
+      "colors": [
+        {
+          "name": "Fell Green",
+          "hex": "#2F3E34"
+        }
       ],
       "sizes": [],
       "images": [],
