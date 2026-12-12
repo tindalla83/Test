@@ -289,6 +289,8 @@ collections:
               - { name: eyebrow, label: Kicker, widget: string }
               - { name: title, label: Heading, widget: string }
               - { name: text, label: Intro text, widget: text }
+              - { name: heroImage, label: Hero — image (leave blank for the drawn scene), widget: image, required: false }
+              - { name: heroImageAlt, label: Hero — image description, widget: string, required: false }
 
           - name: product
             label: Product page tabs

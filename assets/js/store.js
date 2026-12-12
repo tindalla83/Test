@@ -787,8 +787,11 @@
         (list.length ? grid(list) : '<p style="color:var(--ink-soft)">The line-up for this drop is revealed closer to the day.</p>') +
         '</div></section>';
     }).join("");
+    var heroMedia = dp.heroImage
+      ? '<div class="page-hero__media page-hero__media--photo"><img src="' + esc(dp.heroImage) + '" alt="' + esc(dp.heroImageAlt || "") + '"></div>'
+      : '<div class="page-hero__media">' + M.art.scene({ id: "drops", sky: "#3E4548", mid: "#4A3B2E", fore: "#2C3B33", accent: "#9A5B2E" }) + '</div>';
     main.innerHTML =
-      '<section class="page-hero"><div class="page-hero__media">' + M.art.scene({ id: "drops", sky: "#3E4548", mid: "#4A3B2E", fore: "#2C3B33", accent: "#9A5B2E" }) + '</div>' +
+      '<section class="page-hero">' + heroMedia +
       '<div class="container page-hero__inner"><div class="breadcrumb"><a href="index.html">Home</a> / <span>Drops</span></div>' +
       '<p class="eyebrow eyebrow--light">' + esc(dp.eyebrow || "How we release") + '</p><h1>' + esc(dp.title || "Drops") + '</h1>' +
       '<p>' + esc(dp.text || "We release in small, considered drops — a handful of things worth owning, then they’re gone. Get on the list and we’ll tell you the moment one lands.") + '</p></div></section>' +
