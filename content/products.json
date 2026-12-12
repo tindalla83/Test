@@ -5,12 +5,13 @@
       "maker": "Bield",
       "collection": "graft",
       "category": "Clothing",
-      "icon": "jacket",
-      "price": 129,
       "drop": 2,
+      "price": 129,
+      "oldPrice": null,
       "badges": [
         "new"
       ],
+      "icon": "jacket",
       "colorNames": [
         "Fell Green",
         "Ecru"
@@ -21,19 +22,24 @@
         "L",
         "XL"
       ],
-      "why": "Our own chore jacket in 300g Brisbane Moss canvas, sewn in Blackburn."
+      "images": [],
+      "why": "Our own chore jacket in 300g Brisbane Moss canvas, sewn in Blackburn.",
+      "whoFor": "",
+      "sizing": "",
+      "giftBecause": ""
     },
     {
       "name": "Waxed field jacket",
       "maker": "Bield",
       "collection": "graft",
       "category": "Clothing",
-      "icon": "jacket",
-      "price": 249,
       "drop": 4,
+      "price": 249,
+      "oldPrice": null,
       "badges": [
         "bestseller"
       ],
+      "icon": "jacket",
       "colorNames": [
         "Fell Green",
         "Peat"
@@ -44,40 +50,54 @@
         "L",
         "XL"
       ],
-      "why": "The jacket every northern man wants — our own, in Halley Stevensons waxed cotton."
+      "images": [],
+      "why": "The jacket every northern man wants — our own, in Halley Stevensons waxed cotton.",
+      "whoFor": "",
+      "sizing": "",
+      "giftBecause": ""
     },
     {
       "name": "Oak bark Dartmoor belt",
       "maker": "Tanner Bates",
       "collection": "graft",
       "category": "Accessories",
-      "icon": "belt",
-      "price": 120,
       "drop": 1,
+      "price": 120,
+      "oldPrice": null,
       "badges": [
         "most-gifted"
       ],
+      "icon": "belt",
       "colorNames": [
-        "Tan",
+        "Bark",
         "Peat"
       ],
       "sizes": [
-        "30",
-        "32",
-        "34",
-        "36",
-        "38"
+        "Xsmall 28-34\" (70-85cm)",
+        "Small 30-36\" (75-90cm)",
+        "Medium 33-39\" (83-99cm)",
+        "Large 36-42\" (90-105cm)",
+        "XLarge 40-46\" (100-115cm)"
       ],
-      "why": "Oak-bark leather, made in Devon, with a repair promise. Buy it once."
+      "images": [
+        "/assets/img/uploads/OakBelt.png",
+        "/assets/img/uploads/OakBeltB.png"
+      ],
+      "why": "Oak-bark leather, made in Devon, with a repair promise. Buy it once.\n\nThe hides are known as “full-grain” which means that the skin surface is as it came off the cow, just without the hair. The surface of the skin has not been buffed. This leaves all the character that were naturally on the cow’s skin; scars, blemishes etc. As a result, each product is unique to the owner. No two the same",
+      "whoFor": "The Grafter",
+      "sizing": "Made in 5 sizes XSmall, Small, Medium, Large and XLarge. There are 7 holes 1\" apart with the centre holes at: X Small 31\" Small 33\" Medium 36\" and Large 39\". The 7 holes cover 3\" in each direction eg: X Small 28-34\", Small 30-36\", Medium 33-39\", Large 36-42\".",
+      "giftBecause": "Oak Bark Tanned Full Grain leather cut from the hide in one piece 5 mm thick. Combine this with a harness buckle in solid brass or nickel plated solid brass and you will get a belt thats made to last.\n\n5mm oak bark tanned leather\nSand-cast buckles made in a West Midlands foundry \nHand peened copper rivets\nBelt width 1.5”"
     },
     {
       "name": "British wool flat cap",
       "maker": "Failsworth Hats",
       "collection": "graft",
       "category": "Accessories",
-      "icon": "cap",
-      "price": 39.95,
       "drop": 1,
+      "price": 39.95,
+      "oldPrice": null,
+      "badges": [],
+      "icon": "cap",
       "colorNames": [
         "Charcoal",
         "Moss"
@@ -87,16 +107,22 @@
         "M",
         "L"
       ],
-      "why": "British wool, woven and made in England by a Manchester hatmaker since 1903."
+      "images": [],
+      "why": "British wool, woven and made in England by a Manchester hatmaker since 1903.",
+      "whoFor": "",
+      "sizing": "",
+      "giftBecause": ""
     },
     {
       "name": "Tooled traditional clogs",
       "maker": "Walkley Clogs",
       "collection": "graft",
       "category": "Footwear",
-      "icon": "boot",
-      "price": 160,
       "drop": 2,
+      "price": 160,
+      "oldPrice": null,
+      "badges": [],
+      "icon": "boot",
       "colorNames": [
         "Tan"
       ],
@@ -106,46 +132,65 @@
         "9",
         "10"
       ],
-      "why": "Hand-made clogs from a West Yorkshire family firm — the most northern thing on your feet."
+      "images": [],
+      "why": "Hand-made clogs from a West Yorkshire family firm — the most northern thing on your feet.",
+      "whoFor": "",
+      "sizing": "",
+      "giftBecause": ""
     },
     {
       "name": "Canvas & leather field bag",
       "maker": "Chapman",
       "collection": "graft",
       "category": "Bags",
-      "icon": "holdall",
-      "price": 195,
       "drop": 1,
+      "price": 195,
+      "oldPrice": null,
       "badges": [
         "bestseller"
       ],
+      "icon": "holdall",
       "colorNames": [
         "Fell Green",
         "Tan"
       ],
-      "why": "Hand-made in Carlisle, ten minutes from where Bield began."
+      "sizes": [],
+      "images": [],
+      "why": "Hand-made in Carlisle, ten minutes from where Bield began.",
+      "whoFor": "",
+      "sizing": "",
+      "giftBecause": ""
     },
     {
       "name": "Sheffield Barlow pocket knife",
       "maker": "Taylor's Eye Witness",
       "collection": "graft",
       "category": "Gear",
-      "icon": "knife",
-      "price": 60,
       "drop": 3,
+      "price": 60,
+      "oldPrice": null,
+      "badges": [],
+      "icon": "knife",
       "colorNames": [
         "Tan"
       ],
-      "why": "Steel City heritage: a classic Barlow pocket knife from Sheffield."
+      "sizes": [],
+      "images": [],
+      "why": "Steel City heritage: a classic Barlow pocket knife from Sheffield.",
+      "whoFor": "",
+      "sizing": "",
+      "giftBecause": ""
     },
     {
       "name": "Braemar Hybrid Ventile smock",
       "maker": "Hilltrek",
       "collection": "fellside",
       "category": "Clothing",
-      "icon": "waterproof",
-      "price": 440,
       "drop": 2,
+      "price": 440,
+      "oldPrice": null,
+      "badges": [],
+      "icon": "waterproof",
       "colorNames": [
         "Moss",
         "Slate"
@@ -156,19 +201,24 @@
         "L",
         "XL"
       ],
-      "why": "A Scottish-made Ventile smock — breathable, tough, built for the worst of it."
+      "images": [],
+      "why": "A Scottish-made Ventile smock — breathable, tough, built for the worst of it.",
+      "whoFor": "",
+      "sizing": "",
+      "giftBecause": ""
     },
     {
       "name": "Keld walking boot",
       "maker": "Altberg",
       "collection": "fellside",
       "category": "Footwear",
-      "icon": "boot",
-      "price": 234.99,
       "drop": 2,
+      "price": 234.99,
+      "oldPrice": null,
       "badges": [
         "bestseller"
       ],
+      "icon": "boot",
       "colorNames": [
         "Peat",
         "Charcoal"
@@ -181,16 +231,22 @@
         "11",
         "12"
       ],
-      "why": "Yorkshire-made walking boots you can resole for a lifetime of hills."
+      "images": [],
+      "why": "Yorkshire-made walking boots you can resole for a lifetime of hills.",
+      "whoFor": "",
+      "sizing": "",
+      "giftBecause": ""
     },
     {
       "name": "Mohair trekking socks",
       "maker": "The Wool Company",
       "collection": "fellside",
       "category": "Accessories",
-      "icon": "socks",
-      "price": 32,
       "drop": 2,
+      "price": 32,
+      "oldPrice": null,
+      "badges": [],
+      "icon": "socks",
       "colorNames": [
         "Moss",
         "Oat",
@@ -200,16 +256,22 @@
         "S/M",
         "L/XL"
       ],
-      "why": "Warm mohair socks that wick, cushion and keep going."
+      "images": [],
+      "why": "Warm mohair socks that wick, cushion and keep going.",
+      "whoFor": "",
+      "sizing": "",
+      "giftBecause": ""
     },
     {
       "name": "Ford quarter-zip merino",
       "maker": "Peregrine",
       "collection": "fellside",
       "category": "Clothing",
-      "icon": "jumper",
-      "price": 109,
       "drop": 1,
+      "price": 109,
+      "oldPrice": null,
+      "badges": [],
+      "icon": "jumper",
       "colorNames": [
         "Slate",
         "Moss"
@@ -220,44 +282,64 @@
         "L",
         "XL"
       ],
-      "why": "A fine merino quarter-zip, knitted in England."
+      "images": [],
+      "why": "A fine merino quarter-zip, knitted in England.",
+      "whoFor": "",
+      "sizing": "",
+      "giftBecause": ""
     },
     {
       "name": "Bield fell beanie",
       "maker": "Bield",
       "collection": "fellside",
       "category": "Accessories",
-      "icon": "beanie",
-      "price": 30,
       "drop": 2,
+      "price": 30,
+      "oldPrice": null,
       "badges": [
         "new"
       ],
+      "icon": "beanie",
       "colorNames": [
         "Moss",
         "Charcoal",
         "Rust"
       ],
-      "why": "Our own British-wool beanie for cold starts."
+      "sizes": [],
+      "images": [],
+      "why": "Our own British-wool beanie for cold starts.",
+      "whoFor": "",
+      "sizing": "",
+      "giftBecause": ""
     },
     {
       "name": "Kendal Mint Cake pocket tin",
       "maker": "Romney's",
       "collection": "fellside",
       "category": "Food & Drink",
-      "icon": "crate",
-      "price": 4.1,
       "drop": 2,
-      "why": "The original Lakeland energy hit, in a pocket tin."
+      "price": 4.1,
+      "oldPrice": null,
+      "badges": [],
+      "icon": "crate",
+      "colorNames": [],
+      "sizes": [],
+      "images": [],
+      "why": "The original Lakeland energy hit, in a pocket tin.",
+      "whoFor": "",
+      "sizing": "",
+      "giftBecause": ""
     },
     {
       "name": "Makers Stitch cable crew",
       "maker": "Peregrine",
       "collection": "sunday-best",
       "category": "Clothing",
-      "icon": "jumper",
-      "price": 119,
       "drop": 4,
+      "price": 119,
+      "oldPrice": null,
+      "badges": [],
+      "icon": "jumper",
       "colorNames": [
         "Oat",
         "Bilberry",
@@ -269,16 +351,22 @@
         "L",
         "XL"
       ],
-      "why": "A proper cable crew, knitted in England."
+      "images": [],
+      "why": "A proper cable crew, knitted in England.",
+      "whoFor": "",
+      "sizing": "",
+      "giftBecause": ""
     },
     {
       "name": "Mountain zip-neck jumper",
       "maker": "Peregrine",
       "collection": "sunday-best",
       "category": "Clothing",
-      "icon": "jumper",
-      "price": 145,
       "drop": 4,
+      "price": 145,
+      "oldPrice": null,
+      "badges": [],
+      "icon": "jumper",
       "colorNames": [
         "Slate",
         "Moss"
@@ -289,19 +377,24 @@
         "L",
         "XL"
       ],
-      "why": "A warm zip-neck for town and tops alike, made in England."
+      "images": [],
+      "why": "A warm zip-neck for town and tops alike, made in England.",
+      "whoFor": "",
+      "sizing": "",
+      "giftBecause": ""
     },
     {
       "name": "Fred brogue boot",
       "maker": "Grenson",
       "collection": "sunday-best",
       "category": "Footwear",
-      "icon": "boot",
-      "price": 295,
       "drop": 3,
+      "price": 295,
+      "oldPrice": null,
       "badges": [
         "most-gifted"
       ],
+      "icon": "boot",
       "colorNames": [
         "Tan",
         "Charcoal"
@@ -314,16 +407,22 @@
         "11",
         "12"
       ],
-      "why": "Goodyear-welted brogue boots from Grenson — resoleable and handsome."
+      "images": [],
+      "why": "Goodyear-welted brogue boots from Grenson — resoleable and handsome.",
+      "whoFor": "",
+      "sizing": "",
+      "giftBecause": ""
     },
     {
       "name": "Longden lambswool flat cap",
       "maker": "Failsworth Hats",
       "collection": "sunday-best",
       "category": "Accessories",
-      "icon": "cap",
-      "price": 54.95,
       "drop": 4,
+      "price": 54.95,
+      "oldPrice": null,
+      "badges": [],
+      "icon": "cap",
       "colorNames": [
         "Charcoal",
         "Bilberry"
@@ -333,85 +432,126 @@
         "M",
         "L"
       ],
-      "why": "A smarter lambswool cap from England's oldest hatmaker."
+      "images": [],
+      "why": "A smarter lambswool cap from England's oldest hatmaker.",
+      "whoFor": "",
+      "sizing": "",
+      "giftBecause": ""
     },
     {
       "name": "Oak bark Devon belt, made to measure",
       "maker": "Tanner Bates",
       "collection": "sunday-best",
       "category": "Accessories",
-      "icon": "belt",
-      "price": 145,
       "drop": 3,
+      "price": 145,
+      "oldPrice": null,
+      "badges": [],
+      "icon": "belt",
       "colorNames": [
         "Tan",
         "Peat"
       ],
-      "why": "Oak-bark leather, cut to your waist and made in Devon."
+      "sizes": [],
+      "images": [],
+      "why": "Oak-bark leather, cut to your waist and made in Devon.",
+      "whoFor": "",
+      "sizing": "",
+      "giftBecause": ""
     },
     {
       "name": "Herringbone wool throw",
       "maker": "Bronte by Moon",
       "collection": "off-shift",
       "category": "Home",
-      "icon": "blanket",
-      "price": 95,
       "drop": 4,
+      "price": 95,
+      "oldPrice": null,
+      "badges": [],
+      "icon": "blanket",
       "colorNames": [
         "Moss",
         "Slate",
         "Rust"
       ],
-      "why": "A herringbone wool throw, woven in Yorkshire by Abraham Moon."
+      "sizes": [],
+      "images": [],
+      "why": "A herringbone wool throw, woven in Yorkshire by Abraham Moon.",
+      "whoFor": "",
+      "sizing": "",
+      "giftBecause": ""
     },
     {
       "name": "Carvetii coffee, 250g",
       "maker": "Carvetii",
       "collection": "off-shift",
       "category": "Food & Drink",
-      "icon": "coffee",
-      "price": 10,
       "drop": 1,
+      "price": 10,
+      "oldPrice": null,
       "badges": [
         "new"
       ],
-      "why": "Cumbrian-roasted coffee for the home brew."
+      "icon": "coffee",
+      "colorNames": [],
+      "sizes": [],
+      "images": [],
+      "why": "Cumbrian-roasted coffee for the home brew.",
+      "whoFor": "",
+      "sizing": "",
+      "giftBecause": ""
     },
     {
       "name": "Herdy Marra mug",
       "maker": "Herdy",
       "collection": "off-shift",
       "category": "Home",
-      "icon": "mug",
-      "price": 15.95,
       "drop": 2,
+      "price": 15.95,
+      "oldPrice": null,
+      "badges": [],
+      "icon": "mug",
       "colorNames": [
         "Fell Green",
         "Storm Blue"
       ],
-      "why": "A cheerful Lakeland mug that holds a proper brew."
+      "sizes": [],
+      "images": [],
+      "why": "A cheerful Lakeland mug that holds a proper brew.",
+      "whoFor": "",
+      "sizing": "",
+      "giftBecause": ""
     },
     {
       "name": "Be The Maker belt kit",
       "maker": "Tanner Bates",
       "collection": "off-shift",
       "category": "Gear",
-      "icon": "belt",
-      "price": 60,
       "drop": 3,
+      "price": 60,
+      "oldPrice": null,
+      "badges": [],
+      "icon": "belt",
       "colorNames": [
         "Tan"
       ],
-      "why": "Make your own oak-bark belt — a kit from Tanner Bates."
+      "sizes": [],
+      "images": [],
+      "why": "Make your own oak-bark belt — a kit from Tanner Bates.",
+      "whoFor": "",
+      "sizing": "",
+      "giftBecause": ""
     },
     {
       "name": "Bield loopback sweatshirt",
       "maker": "Bield",
       "collection": "off-shift",
       "category": "Clothing",
-      "icon": "jumper",
-      "price": 65,
       "drop": 2,
+      "price": 65,
+      "oldPrice": null,
+      "badges": [],
+      "icon": "jumper",
       "colorNames": [
         "Moss",
         "Charcoal",
@@ -423,71 +563,99 @@
         "L",
         "XL"
       ],
-      "why": "Our own loopback sweatshirt — the easy Sunday layer."
+      "images": [],
+      "why": "Our own loopback sweatshirt — the easy Sunday layer.",
+      "whoFor": "",
+      "sizing": "",
+      "giftBecause": ""
     },
     {
       "name": "The Brew",
       "maker": "Bield",
       "collection": "the-crate",
       "category": "Gifts",
-      "icon": "crate",
-      "price": 35,
       "drop": 4,
+      "price": 35,
+      "oldPrice": null,
       "badges": [
         "gift"
       ],
+      "icon": "crate",
       "colorNames": [
         "Fell Green"
       ],
-      "why": "The stocking-filler box: Carvetii coffee, a Herdy mug and Kendal Mint Cake — all Cumbrian."
+      "sizes": [],
+      "images": [],
+      "why": "The stocking-filler box: Carvetii coffee, a Herdy mug and Kendal Mint Cake — all Cumbrian.",
+      "whoFor": "",
+      "sizing": "",
+      "giftBecause": ""
     },
     {
       "name": "The Fell Day",
       "maker": "Bield",
       "collection": "the-crate",
       "category": "Gifts",
-      "icon": "crate",
-      "price": 69,
       "drop": 4,
+      "price": 69,
+      "oldPrice": null,
       "badges": [
         "gift"
       ],
+      "icon": "crate",
       "colorNames": [
         "Fell Green"
       ],
-      "why": "Everything for a cold walk except the weather: mohair socks, a Bield beanie and mint cake."
+      "sizes": [],
+      "images": [],
+      "why": "Everything for a cold walk except the weather: mohair socks, a Bield beanie and mint cake.",
+      "whoFor": "",
+      "sizing": "",
+      "giftBecause": ""
     },
     {
       "name": "The Keeper",
       "maker": "Bield",
       "collection": "the-crate",
       "category": "Gifts",
-      "icon": "crate",
-      "price": 195,
       "drop": 3,
+      "price": 195,
+      "oldPrice": null,
       "badges": [
         "gift"
       ],
+      "icon": "crate",
       "colorNames": [
         "Fell Green"
       ],
-      "why": "Father's Day, sorted: an oak-bark belt for life, a wool cap and proper socks."
+      "sizes": [],
+      "images": [],
+      "why": "Father's Day, sorted: an oak-bark belt for life, a wool cap and proper socks.",
+      "whoFor": "",
+      "sizing": "",
+      "giftBecause": ""
     },
     {
       "name": "Off Shift Sunday",
       "maker": "Bield",
       "collection": "the-crate",
       "category": "Gifts",
-      "icon": "crate",
-      "price": 125,
       "drop": 4,
+      "price": 125,
+      "oldPrice": null,
       "badges": [
         "gift"
       ],
+      "icon": "crate",
       "colorNames": [
         "Fell Green"
       ],
-      "why": "For the sofa after the fell: a wool throw, Carvetii coffee and a Herdy mug."
+      "sizes": [],
+      "images": [],
+      "why": "For the sofa after the fell: a wool throw, Carvetii coffee and a Herdy mug.",
+      "whoFor": "",
+      "sizing": "",
+      "giftBecause": ""
     }
   ]
 }
